@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Íslenska word engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study companion, the v2 story-mode look (Fjord night).
+   IDEA: a phrasebook whose every word can be lifted out and turned over.
+   PICTURE: the dialogue itself, words underlined in their case colour; the word sheet.
+   COLOUR and TYPE: deep fjord navy, four case colours (ice, moss green, amber, heather); Fraunces + Inter.
+   LAYOUT: one column, scene strip on top, dialogue, bottom sheet for the tapped word. */
+:root{color-scheme:dark;--bg:#10243f;--bg2:#0b1b31;--card:#173055;--ink:#fff;--ink2:#b9c8dc;--line:rgba(255,255,255,.12);
+ --nf:#dfe9f7;--thf:#7fd3a6;--thgf:#f2b05e;--ef:#e9a0d0;--acc:#7fd3a6}
+:root[data-theme=light]{color-scheme:light;--bg:#eef3fa;--bg2:#fff;--card:#fff;--ink:#10243f;--ink2:#4a5a72;--line:#dfe6f0;
+ --nf:#3b5f8f;--thf:#1f7a4d;--thgf:#a65f00;--ef:#a3337a;--acc:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balance}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px max(5vw,16px) 8px;max-width:760px;margin:0 auto}
+header h1{font-size:clamp(28px,7vw,40px);line-height:1.05}
+header p{color:var(--ink2);margin:6px 0 12px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.lg i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.tog{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 14px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.strip button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap}
+.strip button.on{background:var(--acc);color:#0b1b31;border-color:transparent;font-weight:600}
+</style>
+<header>
+  <h1>Tap any word</h1>
+  <p>Every Icelandic word in the course, tagged with its dictionary form, its case and why it has that case. Machine-made from BÍN and the Greynir parser; awaiting native-speaker review.</p>
+  <div class="legend" aria-label="Case colours">
+    <span class="lg"><i style="background:var(--nf)"></i>nominative</span>
+    <span class="lg"><i style="background:var(--thf)"></i>accusative</span>
+    <span class="lg"><i style="background:var(--thgf)"></i>dative</span>
+    <span class="lg"><i style="background:var(--ef)"></i>genitive</span>
+    <button class="tog" id="tog" aria-pressed="true">Case colours on</button>
+  </div>
+</header>
+<nav class="strip" id="strip" aria-label="Scenes"><span style="color:var(--ink2);font-size:14px;padding:10px 0">Loading the course…</span></nav>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 140px}
+.set{color:var(--ink2);font-size:15px;margin:2px 0 16px}
+.sec{font-size:13px;color:var(--ink2);margin:22px 0 8px;font-weight:600}
+.line{background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 10px;border:1px solid var(--line)}
+.line.u{background:transparent}
+.who{font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:2px}
+.is{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.35}
+.en{color:var(--ink2);font-size:14px;margin-top:2px}
+.w{background:none;border:0;padding:0 1px;margin:0;cursor:pointer;font:inherit;border-bottom:3px solid transparent;border-radius:2px;line-height:1.25}
+.w:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.w.sel{background:rgba(127,211,166,.18)}
+body.col .w.c-nf{border-color:var(--nf)}body.col .w.c-þf{border-color:var(--thf)}
+body.col .w.c-þgf{border-color:var(--thgf)}body.col .w.c-ef{border-color:var(--ef)}
+.w.g{text-decoration:underline dotted;text-decoration-color:var(--ink2);text-underline-offset:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .line{margin:0;padding:8px 12px}.chips .is{font-size:18px}
+.stat{font-size:13px;color:var(--ink2);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<main id="main"></main>
+
+<style>
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--bg2);border-top:1px solid var(--line);
+ border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .22s ease;z-index:5}
+.sheet.open{transform:none}
+.sin{max-width:760px;margin:0 auto;padding:14px max(5vw,16px) 22px}
+.shd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.shd h2{font-size:34px;line-height:1.05}
+.x{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:18px}
+.lem{color:var(--ink2);font-size:15px;margin:4px 0 10px}
+.lem b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tag.case{color:#0b1b31;font-weight:600;border:0}
+.why{background:var(--card);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:10px}
+.ph{font-size:14px;color:var(--ink2);margin-bottom:10px}
+.warn{font-size:13px;color:var(--thgf);margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--ink2);font-weight:500;font-size:12px}
+td.hit{background:rgba(127,211,166,.22);font-weight:700;border-radius:4px}
+.tabs{display:flex;gap:6px;margin:4px 0 6px}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--card);font-weight:600}
+.scroll{overflow-x:auto}
+</style>
+<aside class="sheet" id="sheet" role="dialog" aria-label="Word details"><div class="sin" id="sin"></div></aside>
+
+<script>
+{
+const CASES={nf:"nominative",þf:"accusative",þgf:"dative",ef:"genitive"};
+const CV={nf:"--nf",þf:"--thf",þgf:"--thgf",ef:"--ef"};
+const GEN={kk:"masculine",kvk:"feminine",hk:"neuter"},NUM={et:"singular",ft:"plural"};
+const POS={no:"noun",so:"verb",lo:"adjective",fn:"pronoun",pfn:"pronoun",fs:"preposition",ao:"adverb",st:"conjunction",
+  uh:"interjection",to:"number",töl:"number",nhm:"infinitive marker",person:"name",gr:"article"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let MORPH={},LEM={},SCENES=[],READ=[],byText={},cur=0,toks=[];
+
+function words(text){
+  const e=byText[text]; if(!e) return esc(text);
+  let out="",pos=0;
+  for(const t of e.toks){
+    if(t.s==null||t.p==="punct") continue;
+    if(t.s<pos) continue;
+    out+=esc(text.slice(pos,t.s));
+    const i=toks.push(t)-1, c=t.f&&t.f.case;
+    const g=(t.src==="guess"&&t.amb)?" g":"";
+    out+=`<button class="w${c?" c-"+c:""}${g}" data-i="${i}">${esc(text.slice(t.s,t.e))}</button>`;
+    pos=t.e;
+  }
+  return out+esc(text.slice(pos));
+}
+function line(l,npc){
+  const u=l.spk==="U";
+  return `<div class="line${u?" u":""}"><div class="who">${esc(u?"You":npc)}</div><div class="is">${words(l.is)}</div><div class="en">${esc(l.en)}</div></div>`;
+}
+function renderScene(i){
+  cur=i; toks=[];
+  document.querySelectorAll("#strip button").forEach((b,j)=>b.classList.toggle("on",j===i));
+  let h="";
+  if(i<SCENES.length){
+    const s=SCENES[i], npc=(s.npc&&s.npc.en)||"Them";
+    h+=`<h2 style="font-size:28px">${esc(s.is_title)}</h2><p class="set">${esc(s.en_title)} · ${esc(s.setting||"")}</p>`;
+    if(s.words&&s.words.length) h+=`<div class="sec">Words</div><div class="chips">${s.words.map(w=>`<div class="line"><div class="is">${words(w.is)}</div><div class="en">${esc(w.en)}</div></div>`).join("")}</div>`;
+    if(s.dialogue&&s.dialogue.length) h+=`<div class="sec">Conversation</div>`+s.dialogue.map(l=>line(l,npc)).join("");
+    if(s.build&&s.build.length) h+=`<div class="sec">Build it yourself</div>`+s.build.map(l=>line({...l,spk:"U"},npc)).join("");
+  } else {
+    const r=READ[i-SCENES.length];
+    h+=`<h2 style="font-size:28px">${esc(r.title)}</h2><p class="set">Reading · ${esc(r.level||"")}</p>`;
+    h+=r.sentences.map(l=>`<div class="line"><div class="is">${words(l.is)}</div><div class="en">${esc(l.en)}</div></div>`).join("");
+  }
+  const all=Object.values(MORPH), parsed=all.filter(e=>e.src.startsWith("parse")).length;
+  h+=`<p class="stat">${all.length} course strings · ${parsed} fully parsed, the rest guessed from word lists. Words with a dotted underline had more than one possible reading.</p>`;
+  $("main").innerHTML=h;
+  try{localStorage.setItem("we-scene",i)}catch(e){}
+}
+
+function formHit(form,t){return t.t.toLowerCase()===String(form).toLowerCase()}
+function nounTable(L,t){
+  const F=L.forms,cell=m=>{const v=F[m];return v?`<td class="${formHit(v,t)&&m.startsWith(caseMark(t))&&numOk(m,t)?"hit":""}">${esc(v)}</td>`:"<td>–</td>"};
+  const rows=[["nf","NF"],["þf","ÞF"],["þgf","ÞGF"],["ef","EF"]];
+  return `<div class="scroll"><table><tr><th></th><th>singular</th><th>+ the</th><th>plural</th><th>+ the</th></tr>${rows.map(([c,m])=>`<tr><th>${CASES[c]}</th>${cell(m+"ET")}${cell(m+"ETgr")}${cell(m+"FT")}${cell(m+"FTgr")}</tr>`).join("")}</table></div>`;
+}
+const caseMark=t=>({nf:"NF",þf:"ÞF",þgf:"ÞGF",ef:"EF"}[t.f&&t.f.case]||"");
+const numOk=(m,t)=>!t.f||!t.f.num||m.includes(t.f.num==="et"?"ET":"FT");
+function genderTable(L,t,prefix,num){
+  const F=L.forms,N=num==="ft"?"FT":"ET";
+  const rows=[["nf","NF"],["þf","ÞF"],["þgf","ÞGF"],["ef","EF"]];
+  const cell=(g,m)=>{const k=`${prefix}${g}-${m}${N}`,v=F[k];
+    const hit=v&&formHit(v,t)&&t.f&&t.f.case&&m===caseMark(t)&&(!t.f.gender||t.f.gender===g.toLowerCase());
+    return `<td class="${hit?"hit":""}">${esc(v||"–")}</td>`};
+  return `<div class="scroll"><table><tr><th></th><th>masc.</th><th>fem.</th><th>neut.</th></tr>${rows.map(([c,m])=>`<tr><th>${CASES[c]}</th>${cell("KK",m)}${cell("KVK",m)}${cell("HK",m)}</tr>`).join("")}</table></div>`;
+}
+function verbTable(L,t){
+  const F=L.forms,P=[["1P-ET","ég"],["2P-ET","þú"],["3P-ET","hann/hún"],["1P-FT","við"],["2P-FT","þið"],["3P-FT","þeir/þær/þau"]];
+  const cell=k=>{const v=F[k];return `<td class="${v&&formHit(v,t)?"hit":""}">${esc(v||"–")}</td>`};
+  const extra=[["GM-NH","infinitive"],["GM-SAGNB","supine"],["GM-BH-ST","imperative"],["LHÞT-SB-KK-NFET","past participle"]]
+    .filter(([k])=>F[k]).map(([k,n])=>`${n}: <b class="${formHit(F[k],t)?"":""}">${esc(F[k])}</b>`).join(" · ");
+  return `<div class="scroll"><table><tr><th></th><th>present</th><th>past</th></tr>${P.map(([k,p])=>`<tr><th>${p}</th>${cell("GM-FH-NT-"+k)}${cell("GM-FH-ÞT-"+k)}</tr>`).join("")}</table></div><p class="ph" style="margin-top:8px">${extra}</p>`;
+}
+function table(L,t){
+  if(!L||!L.forms) return "";
+  const c=L.c, has=p=>Object.keys(L.forms).some(k=>k.startsWith(p));
+  if(c==="so") return `<div class="sec">Conjugation</div>`+verbTable(L,t);
+  if(GEN[c]||c==="person") return `<div class="sec">All forms</div>`+nounTable(L,t);
+  const prefix=c==="lo"?"FSB-":(has("KK-")?"":null);
+  if(prefix!==null&&(has(prefix+"KK-"))){
+    const n=(t.f&&t.f.num)||"et";
+    return `<div class="sec">All forms${c==="lo"?" (strong)":""}</div><div class="tabs">${["et","ft"].map(x=>`<button data-n="${x}" class="${x===n?"on":""}">${NUM[x]}</button>`).join("")}</div><div id="gt">${genderTable(L,t,prefix,n)}</div>`;
+  }
+  if(c==="pfn"){const F=L.forms,rows=[["nf","NF"],["þf","ÞF"],["þgf","ÞGF"],["ef","EF"]];
+    return `<div class="sec">All forms</div><table><tr><th></th><th>singular</th><th>plural</th></tr>${rows.map(([cc,m])=>`<tr><th>${CASES[cc]}</th>${["ET","FT"].map(n=>{const v=F[m+n];return `<td class="${v&&formHit(v,t)?"hit":""}">${esc(v||"–")}</td>`}).join("")}</tr>`).join("")}</table>`;}
+  return "";
+}
+function openWord(i){
+  const t=toks[i], L=LEM[t.k]||{};
+  document.querySelectorAll(".w.sel").forEach(b=>b.classList.remove("sel"));
+  const b=document.querySelector(`.w[data-i="${i}"]`); if(b) b.classList.add("sel");
+  const f=t.f||{}, tags=[];
+  if(f.case) tags.push(`<span class="tag case" style="background:var(${CV[f.case]})">${CASES[f.case]}</span>`);
+  if(f.gender) tags.push(`<span class="tag">${GEN[f.gender]}</span>`);
+  if(f.num) tags.push(`<span class="tag">${NUM[f.num]}</span>`);
+  if(f.def) tags.push(`<span class="tag">with “the”</span>`);
+  if(f.tense) tags.push(`<span class="tag">${f.tense==="nt"?"present":"past"}</span>`);
+  if(f.mood&&f.mood!=="indicative") tags.push(`<span class="tag">${esc(f.mood)}</span>`);
+  if(f.form) tags.push(`<span class="tag">${esc(f.form)}</span>`);
+  const en=t.en||L.en;
+  let h=`<div class="shd"><h2>${esc(t.t)}</h2><span class="lem">${esc(POS[t.p]||t.p||"")}</span><button class="x" id="x" aria-label="Close">✕</button></div>`;
+  h+=`<div class="lem">${t.l&&t.l.toLowerCase()!==t.t.toLowerCase()?`from <b>${esc(t.l)}</b> · `:""}${en?esc(en):"no gloss yet"}</div>`;
+  if(tags.length) h+=`<div class="tags">${tags.join("")}</div>`;
+  if(t.why) h+=`<div class="why">${esc(t.why)}</div>`;
+  if(t.ph) h+=`<div class="ph">Part of “${esc(t.ph.is)}” = ${esc(t.ph.en)}</div>`;
+  if(t.src==="guess"&&t.amb) h+=`<div class="warn">Best guess: this word could be read ${t.amb} ways here.</div>`;
+  h+=table(L,t);
+  $("sin").innerHTML=h; $("sheet").classList.add("open");
+  $("x").onclick=closeSheet;
+  $("sin").querySelectorAll(".tabs button").forEach(bt=>bt.onclick=()=>{
+    $("sin").querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===bt));
+    $("gt").innerHTML=genderTable(L,t,L.c==="lo"?"FSB-":"",bt.dataset.n);
+  });
+}
+function closeSheet(){$("sheet").classList.remove("open");document.querySelectorAll(".w.sel").forEach(b=>b.classList.remove("sel"))}
+
+document.addEventListener("click",e=>{
+  const w=e.target.closest(".w"); if(w){openWord(+w.dataset.i);return}
+  const s=e.target.closest("#strip button"); if(s){renderScene(+s.dataset.s);closeSheet();window.scrollTo(0,0);return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+$("tog").onclick=()=>{const on=document.body.classList.toggle("col");$("tog").setAttribute("aria-pressed",on);$("tog").textContent=on?"Case colours on":"Case colours off"};
+document.body.classList.add("col");
+
+Promise.all(["data/morph.json","data/lemmas.json","data/scenes.json","data/reference.json"].map(u=>fetch(u).then(r=>r.json())))
+.then(([m,l,s,r])=>{
+  MORPH=m.texts; LEM=l.lemmas; SCENES=s.scenes; READ=r.reading||[];
+  for(const e of Object.values(MORPH)) byText[e.text]=e;
+  $("strip").innerHTML=SCENES.map((x,i)=>`<button data-s="${i}">${esc(x.is_title)}</button>`).join("")
+    +READ.map((x,i)=>`<button data-s="${SCENES.length+i}">Reading: ${esc(x.title)}</button>`).join("");
+  let start=0; try{start=+(localStorage.getItem("we-scene")||0)}catch(e){}
+  renderScene(start<SCENES.length+READ.length?start:0);
+}).catch(()=>{$("main").innerHTML='<p class="set">Couldn\'t load the course data.</p>'});
+}
+</script>
+</body>
+</html>

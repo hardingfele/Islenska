@@ -20,3 +20,16 @@ See `tools/PUBLISHING.md` for licences and the roadmap.
 ## Credits
 
 Voices Búi, Salka, Steinn and Ugla are Piper voice models trained on the Talrómur corpus (Language and Voice Lab, Reykjavík University), released under CC BY 4.0. Hekla is a pitch-shifted version of Salka. The course content is original.
+
+## v2 (work in progress, `v2` branch)
+
+The v2 rebuild starts with a **word engine**: `tools/morph.py` tags every Icelandic string in the course with its lemma, case, gender, number and *why* it has that form (the preposition, verb or role behind it), plus a full inflection table per word.
+
+- Run: `pip install reynir islenska`, then `python tools/morph.py --report`
+- Output: `web/content/morph.json` (per string, keyed like the audio) and `web/content/lemmas.json` (per word)
+- Hand corrections: `tools/morph_overrides.py`
+- Preview: `tools/preview/index.html` (expects the JSON files in a `data/` folder beside it)
+
+Machine-made; every explanation still needs a native speaker's check.
+
+`morph.json` and `lemmas.json` are derived from BÍN, the Database of Icelandic Morphology (Árni Magnússon Institute for Icelandic Studies), and are released under CC BY-SA 4.0. Parsing by Greynir (Miðeind ehf., MIT licence).
