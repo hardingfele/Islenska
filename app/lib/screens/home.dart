@@ -4,6 +4,7 @@ import '../review.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets/ring_map.dart';
+import 'reference.dart';
 import 'review_screen.dart';
 import 'scene.dart';
 import 'settings.dart';
@@ -124,16 +125,21 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
             child: Row(children: [
               Expanded(
-                child: _tile(p, Icons.graphic_eq_rounded, 'Sounds', 'Hear the difference',
+                child: _tile(p, Icons.graphic_eq_rounded, 'Sounds', 'Hear it',
                     () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SoundsScreen()))),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: _tile(p, Icons.palette_outlined, 'Case game', 'Why this form?', () {
+                child: _tile(p, Icons.palette_outlined, 'Case game', 'Why this form', () {
                   final cards = Review(app).caseGame();
                   Navigator.push(context,
                       MaterialPageRoute(builder: (_) => ReviewScreen(cards: cards, title: 'Case game')));
                 }),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _tile(p, Icons.menu_book_rounded, 'Look it up', 'Grammar, words',
+                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReferenceScreen()))),
               ),
             ]),
           ),

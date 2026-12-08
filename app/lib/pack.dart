@@ -57,6 +57,41 @@ class YuleLad {
   YuleLad(this.day, this.name, this.en, this.lines);
 }
 
+class GrammarTable {
+  final String caption;
+  final List<String> head;
+  final List<List<String>> rows;
+  GrammarTable(this.caption, this.head, this.rows);
+}
+
+class QuizItem {
+  final String q, why;
+  final List<String> options;
+  final int answer;
+  QuizItem(this.q, this.options, this.answer, this.why);
+}
+
+class GrammarLesson {
+  final String id, title, intro;
+  final List<GrammarTable> tables;
+  final List<Line> examples;
+  final List<QuizItem> quiz;
+  GrammarLesson(this.id, this.title, this.intro, this.tables, this.examples, this.quiz);
+}
+
+class VocabCategory {
+  final String title;
+  final List<Word> words;
+  final List<String> notes;
+  VocabCategory(this.title, this.words, this.notes);
+}
+
+class Reading {
+  final String title, level;
+  final List<Line> sentences;
+  Reading(this.title, this.level, this.sentences);
+}
+
 class Scene {
   final String id, title, enTitle, setting, npcName, chapter;
   final String? focusTitle, focusEn;
@@ -129,6 +164,9 @@ class Pack {
   final List<LearnerPath> paths;
   final List<SoundUnit> sounds;
   final List<YuleLad> yule;
+  final List<GrammarLesson> grammar;
+  final List<VocabCategory> vocab;
+  final List<Reading> readings;
   final Map<String, String> ids; // sentence text -> audio clip id
   final Map<String, List<Token>> tokens; // sentence text -> tagged words
   final Map<String, Lemma> lemmas;
@@ -143,6 +181,9 @@ class Pack {
     required this.paths,
     required this.sounds,
     required this.yule,
+    required this.grammar,
+    required this.vocab,
+    required this.readings,
     required this.ids,
     required this.tokens,
     required this.lemmas,
@@ -166,6 +207,7 @@ class Pack {
     final scenesJ = await read('scenes.json');
     final idsJ = await read('ids.json');
     final morphJ = await read('morph.json');
+    final refJ = await read('reference.json');
     final lemmasJ = await read('lemmas.json');
 
     List<Line> lines(dynamic xs, {String? speaker}) => [
@@ -228,6 +270,34 @@ class Pack {
       yule: [
         for (final y in (scenesJ['yule'] ?? const []))
           YuleLad(y['day'], y['name'], y['en'], [for (final l in y['lines']) Line('A', l['is'], l['en'])])
+      ],
+      grammar: [
+        for (final g in (refJ['grammar'] ?? const []))
+          GrammarLesson(
+            g['id'] ?? '',
+            g['title'] ?? '',
+            g['intro'] ?? '',
+            [
+              for (final t in (g['tables'] ?? const []))
+                GrammarTable(t['caption'] ?? '', List<String>.from(t['head'] ?? const []),
+                    [for (final r in (t['rows'] ?? const [])) List<String>.from(r)])
+            ],
+            [for (final e in (g['examples'] ?? const [])) Line('A', e['is'] ?? '', e['en'] ?? '')],
+            [
+              for (final q in (g['quiz'] ?? const []))
+                QuizItem(q['q'] ?? '', List<String>.from(q['opts'] ?? const []), q['a'] ?? 0, q['why'] ?? '')
+            ],
+          )
+      ],
+      vocab: [
+        for (final c in (refJ['vocab'] ?? const []))
+          VocabCategory(c['cat'] ?? '', [for (final w in (c['items'] ?? const [])) Word(w['is'] ?? '', w['en'] ?? '')],
+              [for (final w in (c['items'] ?? const [])) (w['note'] ?? '').toString()])
+      ],
+      readings: [
+        for (final r in (refJ['reading'] ?? const []))
+          Reading(r['title'] ?? '', r['level'] ?? '',
+              [for (final l in (r['sentences'] ?? const [])) Line(l['spk'] ?? 'A', l['is'] ?? '', l['en'] ?? '')])
       ],
       ids: Map<String, String>.from(idsJ),
       tokens: tokens,

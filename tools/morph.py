@@ -262,8 +262,8 @@ class Engine:
         src = "parse" if all(ok) else ("guess" if not any(ok) else "partial")
         for t in toks:
             fix = WORD_FIXES.get(t["t"].lower())
-            if fix and t.get("l") != fix[0]:
-                same_class = t.get("k", "").split("/")[-1] == fix[1]
+            same_class = fix is not None and t.get("k", "").split("/")[-1] == fix[1]
+            if fix and (t.get("l") != fix[0] or not same_class):
                 t["l"] = fix[0]
                 t["k"] = self.register(fix[0], fix[1])
                 if not same_class:
@@ -271,6 +271,12 @@ class Engine:
                     t["f"] = {}
                     for k in ("why", "r", "h", "amb"):
                         t.pop(k, None)
+        fixed_heads = {t["t"] for t in toks if WORD_FIXES.get(t["t"].lower())}
+        for t in toks:
+            if t.get("r") == "agree" and t.get("h") in fixed_heads and t.get("f", {}).get("case"):
+                t["r"] = "case"
+                t["why"] = phrase_case(t["f"]["case"])
+                t.pop("h", None)
         self.add_offsets(text, toks)
         self.prep_lookback(toks)
         self.apply_fixed(toks)
@@ -638,7 +644,8 @@ class Engine:
         # verbless requests and answers ("Einn miða, takk"): an accusative is the object of a left-out verb
         if not any(t.get("p") == "so" for t in out):
             for t in out:
-                if t.get("r") == "case" and t.get("f", {}).get("case") == "þf":
+                if (t.get("r") == "case" and t.get("f", {}).get("case") == "þf" and not t.get("amb")
+                        and t.get("p") not in ("person", "entity")):
                     t["r"] = "obj"
                     t["why"] = "Accusative: the object of a verb that's left out (like “Ég ætla að fá…” — I'd like…)"
         return out

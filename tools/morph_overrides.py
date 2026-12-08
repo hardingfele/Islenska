@@ -54,6 +54,36 @@ OVERRIDES = {
     "Á sumrin er bjart allan sólarhringinn.": {
         "tokens": {"bjart": {"r": "prd", "why": "Neuter, nominative: describes the light or weather (“það er bjart” = it's bright)"}},
     },
+    "Með súkkulaði?": {"tokens": {
+        "Með": {"f": {"case": "þgf"}, "why": "með + dative = with (together with)"},
+        "súkkulaði": {"f": {"case": "þgf"}, "r": "prep", "why": "Dative because of “með”: with chocolate"}}},
+    "Já, eitt herbergi með sturtu. Kvöldmatur er klukkan sjö.": {"tokens": {
+        "með": {"f": {"case": "þgf"}, "why": "með + dative = with (together with)"},
+        "sturtu": {"f": {"case": "þgf"}, "r": "prep", "why": "Dative because of “með”: a room with a shower"}}},
+    "Jú, með súkkulaði uppi í rúmi. Það er hefð.": {"tokens": {
+        "með": {"f": {"case": "þgf"}, "why": "með + dative = with (together with)"},
+        "súkkulaði": {"f": {"case": "þgf"}, "r": "prep", "why": "Dative because of “með”: with chocolate"}}},
+    "Gleðileg jól! Takk fyrir að bjóða mér.": {"tokens": {
+        "fyrir": {"f": {"case": "þf"}, "why": "“Takk fyrir að…” = thanks for (doing something)"},
+        "mér": {"r": "obj", "why": "Dative: “bjóða” (to invite) takes the person in the dative"}}},
+    "Velkomin á þorrablót! Viltu smakka hákarl?": {"tokens": {
+        "á": {"l": "á", "c": "fs", "p": "fs", "f": {"case": "þf"}, "r": "prep", "why": "á + accusative: welcome to (an event you've come to)"},
+        "þorrablót": {"l": "þorrablót", "c": "hk", "p": "no", "f": {"case": "þf", "num": "et", "gender": "hk"}, "r": "prep", "h": "á",
+                      "why": "Accusative because of “á”: welcome to the feast"}}},
+    "Ég heiti Sam Smith.": {"tokens": {"Smith": {"f": {"case": "nf"}, "r": "prd", "why": "Nominative: part of your name"}}},
+    "Hvað mælirðu með?": {"tokens": {"Hvað": {"why": "“Hvað” is the thing being recommended. Careful speakers say “Hverju mælirðu með?”, in the dative because of “með”"}}},
+    "Ég sakna ykkar. Bestu kveðjur.": {"tokens": {
+        "Bestu": {"f": {"case": "þf"}, "why": "Accusative: short for “(I send you) best wishes”"},
+        "kveðjur": {"f": {"case": "þf"}, "why": "Accusative: short for “(I send you) best wishes”"}}},
+    "Nei, ekki mjög. En það er hálka, svo farið varlega.": {"tokens": {
+        "farið": {"l": "fara", "c": "so", "p": "so", "f": {"mood": "imperative", "num": "ft"}, "r": "verb",
+                  "why": "Imperative of “fara”, to several people: farið varlega = go carefully"}}},
+    "Systir mín á gistiheimili hérna rétt hjá. Ég hringi í hana.": {"tokens": {
+        "rétt": {"l": "rétt", "c": "ao", "p": "ao", "why": "“rétt hjá” = right nearby"},
+        "hana": {"why": "Accusative because of “í”: “hringja í” someone = to call them"}}},
+    "Í alvöru? Takk, Gunna!": {"tokens": {"Í": {"f": {"case": "þgf"}, "why": "Fixed phrase: “í alvöru” = really, seriously (í + dative)"}, "alvöru": {"f": {"case": "þgf"}, "why": "Fixed phrase: “í alvöru” = really, seriously (í + dative)"},
+        "Gunna": {"f": {"case": "nf"}, "r": "prd", "why": "Nominative: talking to someone by name"}}},
+    "Í alvöru? Hvað lengi?": {"tokens": {"Í": {"f": {"case": "þgf"}, "why": "Fixed phrase: “í alvöru” = really, seriously (í + dative)"}, "alvöru": {"f": {"case": "þgf"}, "why": "Fixed phrase: “í alvöru” = really, seriously (í + dative)"}}},
     "Gott kvöld": {"note": _GREETING, "tokens": {"Gott": {"f": {"case": "þf"}, "why": _GREETING_WHY},
                                                  "kvöld": {"f": {"case": "þf"}, "why": _GREETING_WHY}}},
     "Góða nótt": {"note": _GREETING, "tokens": {"Góða": {"f": {"case": "þf"}, "why": _GREETING_WHY},
@@ -66,6 +96,14 @@ FIXED = {
     "til hægri": ("to the right", "Fixed phrase: “til hægri” = to the right"),
     "allt í lagi": ("OK / all right", "Fixed phrase: “allt í lagi” = OK (literally: all in order)",
                     {"allt": ("allur", "fn"), "í": ("í", "fs"), "lagi": ("lag", "hk")}),
+    "góðan daginn": ("good morning / good day", _GREETING_WHY),
+    "góðan dag": ("good day", _GREETING_WHY),
+    "gott kvöld": ("good evening", _GREETING_WHY),
+    "góða nótt": ("good night", _GREETING_WHY),
+    "í alvöru": ("really? seriously?", "Fixed phrase: “í alvöru” = really, seriously"),
+    "hvað lengi": ("how long", "Fixed phrase: “hvað lengi?” = how long?"),
+    "á mánuði": ("per month", "“á mánuði” = per month (á + dative)"),
+    "takk kærlega": ("thank you very much", "Fixed phrase: “takk kærlega” = thanks a lot"),
     "fram og til baka": ("there and back (return)", "Fixed phrase: “fram og til baka” = there and back, a return trip",
                          {"fram": ("fram", "ao")}),
     "gjörðu svo vel": ("here you go / please", "Fixed phrase: “gjörðu svo vel” = here you go (literally: do so well)"),
@@ -95,6 +133,13 @@ WORD_FIXES = {
     "nætur": ("nótt", "kvk"),
     "tíu": ("tíu", "töl"),
     "aftast": ("aftast", "ao"),
+    "nei": ("nei", "uh"),
+    "já": ("já", "uh"),
+    "mmm": ("mmm", "uh"),
+    "kærlega": ("kærlega", "ao"),
+    "endilega": ("endilega", "ao"),
+    "ef": ("ef", "st"),
+    "austur": ("austur", "ao"),
 }
 
 CORE_GLOSSES = {

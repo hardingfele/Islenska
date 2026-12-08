@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../pack.dart';
 import '../state.dart';
 import 'word_sheet.dart';
 
