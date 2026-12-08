@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../pack.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../widgets/record_compare.dart';
 import '../widgets/tappable_text.dart';
 
 /// Story mode: meet the words, then live the conversation one line at a time.
@@ -12,21 +13,24 @@ class SceneScreen extends StatefulWidget {
   State<SceneScreen> createState() => _SceneScreenState();
 }
 
-enum _Stage { intro, talk, tips, done }
+enum _Stage { intro, talk, turn, tips, done }
 
 class _SceneScreenState extends State<SceneScreen> {
   _Stage stage = _Stage.intro;
   int shown = 0; // dialogue lines revealed
+  int turn = 0; // "your turn" prompt
+  bool revealed = false;
   final Set<int> english = {}; // lines with English revealed
   final scroll = ScrollController();
 
   Scene get s => widget.scene;
 
-  int get totalSteps => 1 + s.dialogue.length + (s.tips.isEmpty ? 0 : 1);
+  int get totalSteps => 1 + s.dialogue.length + s.build.length + (s.tips.isEmpty ? 0 : 1);
   int get step => switch (stage) {
         _Stage.intro => 0,
         _Stage.talk => shown,
-        _Stage.tips => s.dialogue.length + 1,
+        _Stage.turn => s.dialogue.length + turn + 1,
+        _Stage.tips => s.dialogue.length + s.build.length + 1,
         _Stage.done => totalSteps,
       };
 
@@ -38,7 +42,14 @@ class _SceneScreenState extends State<SceneScreen> {
         shown = s.dialogue.isEmpty ? 0 : 1;
       } else if (stage == _Stage.talk && shown < s.dialogue.length) {
         shown++;
-      } else if (stage == _Stage.talk) {
+      } else if (stage == _Stage.talk && s.build.isNotEmpty) {
+        stage = _Stage.turn;
+        turn = 0;
+        revealed = false;
+      } else if (stage == _Stage.turn && turn + 1 < s.build.length) {
+        turn++;
+        revealed = false;
+      } else if (stage == _Stage.talk || stage == _Stage.turn) {
         stage = s.tips.isEmpty ? _Stage.done : _Stage.tips;
       } else if (stage == _Stage.tips) {
         stage = _Stage.done;
@@ -69,7 +80,8 @@ class _SceneScreenState extends State<SceneScreen> {
     final p = app.palette;
     final label = switch (stage) {
       _Stage.intro => 'Start the conversation',
-      _Stage.talk => shown < s.dialogue.length ? 'Continue' : (s.tips.isEmpty ? 'Finish' : 'Continue'),
+      _Stage.talk => 'Continue',
+      _Stage.turn => revealed ? 'Next' : 'Skip',
       _Stage.tips => 'Finish',
       _Stage.done => 'Back to the journey',
     };
@@ -97,6 +109,7 @@ class _SceneScreenState extends State<SceneScreen> {
             child: switch (stage) {
               _Stage.intro => _intro(p),
               _Stage.talk => _talk(p),
+              _Stage.turn => _turn(p),
               _Stage.tips => _tips(p),
               _Stage.done => _done(p),
             },
@@ -121,6 +134,23 @@ class _SceneScreenState extends State<SceneScreen> {
       Text(s.enTitle, style: TextStyle(color: p.onBg2, fontSize: 16)),
       const SizedBox(height: 14),
       Text(s.setting, style: TextStyle(color: p.onBg, fontSize: 16, height: 1.45)),
+      if (s.focusTitle != null) ...[
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: p.panel,
+            borderRadius: BorderRadius.circular(16),
+            border: Border(left: BorderSide(color: p.accent, width: 4)),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Pattern', style: TextStyle(color: p.accent, fontSize: 12, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 2),
+            Text(s.focusTitle!, style: display(p, 19, color: p.ink)),
+            if (s.focusEn != null) Text(s.focusEn!, style: TextStyle(color: p.ink2, fontSize: 14, height: 1.4)),
+          ]),
+        ),
+      ],
       if (s.words.isNotEmpty) ...[
         const SizedBox(height: 22),
         Text('Words you\'ll need — tap to hear, tap a word for more',
@@ -177,7 +207,7 @@ class _SceneScreenState extends State<SceneScreen> {
           const SizedBox(height: 2),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: TappableText(l.text, style: display(p, 22, weight: FontWeight.w500, color: p.ink))),
-            if (app.canPlay(l.text))
+            if (app.canPlay(l.text) && !l.isYou)
               IconButton(
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.volume_up_rounded, color: p.accent),
@@ -185,6 +215,7 @@ class _SceneScreenState extends State<SceneScreen> {
                 onPressed: () => app.play(l.text),
               ),
           ]),
+          if (l.isYou) RecordCompare(text: l.text),
           const SizedBox(height: 4),
           GestureDetector(
             onTap: () => setState(() => english.contains(i) ? english.remove(i) : english.add(i)),
@@ -195,6 +226,38 @@ class _SceneScreenState extends State<SceneScreen> {
         ]),
       ),
     );
+  }
+
+  Widget _turn(Palette p) {
+    final l = s.build[turn];
+    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 16), children: [
+      Text('Your turn', style: TextStyle(color: p.accent, fontSize: 13, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      Text('Say it in ${AppScope.of(context).pack.name}:', style: TextStyle(color: p.onBg2, fontSize: 15)),
+      const SizedBox(height: 10),
+      Text(l.en, style: display(p, 28)),
+      const SizedBox(height: 14),
+      Text('Say it out loud (record yourself if you like), then check.',
+          style: TextStyle(color: p.onBg2, fontSize: 14)),
+      const SizedBox(height: 6),
+      RecordCompare(key: ValueKey('turn$turn'), text: l.text),
+      const SizedBox(height: 14),
+      if (!revealed)
+        OutlinedButton(
+          onPressed: () {
+            setState(() => revealed = true);
+            AppScope.of(context).play(l.text);
+          },
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50), foregroundColor: p.onBg),
+          child: const Text('Show the answer'),
+        )
+      else
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: p.panel, borderRadius: BorderRadius.circular(16)),
+          child: TappableText(l.text, style: display(p, 24, weight: FontWeight.w500, color: p.ink)),
+        ),
+    ]);
   }
 
   Widget _tips(Palette p) {

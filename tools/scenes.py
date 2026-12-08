@@ -386,12 +386,30 @@ PREP = [dict(
 _k = next(n for n, s in enumerate(S) if s["id"] == "takk") + 1
 S[_k:_k] = PREP
 
+# v2: new scenes, chapters, cast and grammar focus (tools/scenes_more.py)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import scenes_more as _more
+S += _more.MORE
+_order = [sid for ch in _more.CHAPTERS for sid in ch["scenes"]]
+_missing = [x["id"] for x in S if x["id"] not in _order]
+assert not _missing, f"scenes not in a chapter: {_missing}"
+S.sort(key=lambda x: _order.index(x["id"]))
+_chapter_of = {sid: ch["id"] for ch in _more.CHAPTERS for sid in ch["scenes"]}
+
+def extra_json():
+    return _more.extra_json()
+
 REACTIONS = [("Ha? Fyrirgefðu, ég skil ekki.","Huh? Sorry, I don't understand."),("Ha? Hvað sagðirðu?","Huh? What did you say?"),("Ehh… afsakið?","Uhh… excuse me?")]
 
 def build():
     out = []
     for s in S:
-        d = dict(intro=s.get("intro", False), id=s["id"], is_title=s["is_title"], en_title=s["en_title"], pic=s["pic"], npc=s["npc"], setting=s["setting"])
+        npc = dict(s["npc"])
+        if s["id"] in _more.CAST: npc["en"] = _more.CAST[s["id"]]
+        d = dict(intro=s.get("intro", False), id=s["id"], is_title=s["is_title"], en_title=s["en_title"], pic=s["pic"], npc=npc, setting=s["setting"])
+        d["chapter"] = _chapter_of[s["id"]]
+        if s["id"] in _more.FOCUS: d["focus"] = {"t": _more.FOCUS[s["id"]][0], "en": _more.FOCUS[s["id"]][1]}
         d["signs"] = [{"is":a,"en":b} for a,b in s.get("signs",[])]
         d["words"] = [{"is":a,"en":b,"pic":c} for a,b,c in s["words"]]
         dl = []
@@ -414,9 +432,10 @@ def texts(sc):
         for tp in s["tips"]: t += tp["ex"]
         t += [b["is"] for b in s["build"]]
     t += [a for a,b in REACTIONS]
+    t += _more.extra_texts()
     return t
 
 if __name__ == "__main__":
     sc = build()
-    json.dump({"scenes": sc, "reactions": [{"is":a,"en":b} for a,b in REACTIONS]}, open("scenes.json","w"), ensure_ascii=False, indent=1)
+    json.dump({"scenes": sc, "reactions": [{"is":a,"en":b} for a,b in REACTIONS], **extra_json()}, open("scenes.json","w"), ensure_ascii=False, indent=1)
     print(len(sc), "scenes", len(set(texts(sc))), "texts")

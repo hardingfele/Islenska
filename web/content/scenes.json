@@ -12,6 +12,11 @@
     "g": "f"
    },
    "setting": "You meet Anna. Say hello and tell her your name.",
+   "chapter": "ferd",
+   "focus": {
+    "t": "Ég heiti… / Ég er…",
+    "en": "Saying who you are. Stress is always on the first syllable."
+   },
    "signs": [],
    "words": [
     {
@@ -130,6 +135,11 @@
     "g": "f"
    },
    "setting": "Someone offers you coffee. Yes, no, please and thank you.",
+   "chapter": "ferd",
+   "focus": {
+    "t": "Já, nei, takk",
+    "en": "The three words you'll use most, and the breath before -kk."
+   },
    "signs": [],
    "words": [
     {
@@ -247,6 +257,11 @@
     "g": "m"
    },
    "setting": "Jón talks too fast. Tell him you don't understand and ask him to slow down.",
+   "chapter": "ferd",
+   "focus": {
+    "t": "ekki comes after the verb",
+    "en": "Ég skil → Ég skil ekki. “Not” goes straight after the verb."
+   },
    "signs": [],
    "words": [
     {
@@ -393,6 +408,11 @@
     "g": "f"
    },
    "setting": "Your friend Sigga helps you plan the day. Ask where, when and how much.",
+   "chapter": "ferd",
+   "focus": {
+    "t": "hv- questions",
+    "en": "Question word first, verb second: Hvar er…? Hvað kostar…?"
+   },
    "signs": [],
    "words": [
     {
@@ -527,6 +547,11 @@
     "g": "m"
    },
    "setting": "You check in at a guesthouse: how many people, how many nights, when's breakfast.",
+   "chapter": "ferd",
+   "focus": {
+    "t": "1 to 4 have genders",
+    "en": "einn, ein, eitt: the numbers one to four change to match the thing counted."
+   },
    "signs": [],
    "words": [
     {
@@ -662,6 +687,11 @@
     "g": "m"
    },
    "setting": "Last check with a friend before the flight. Passport? Phone? Key?",
+   "chapter": "ferd",
+   "focus": {
+    "t": "-inn, -in, -ið = “the”",
+    "en": "Icelandic glues “the” onto the end of the noun."
+   },
    "signs": [],
    "words": [
     {
@@ -791,6 +821,11 @@
     "g": "f"
    },
    "setting": "You've just landed at Keflavík and need to find your bags.",
+   "chapter": "komin",
+   "focus": {
+    "t": "Commands: farðu!",
+    "en": "Telling one person what to do: farðu, komdu, sjáðu."
+   },
    "signs": [
     {
      "is": "Komur",
@@ -941,6 +976,11 @@
     "g": "m"
    },
    "setting": "The border officer asks why you're here and how long you'll stay.",
+   "chapter": "komin",
+   "focus": {
+    "t": "í + accusative = for how long",
+    "en": "Í eina viku = for one week."
+   },
    "signs": [],
    "words": [
     {
@@ -1085,6 +1125,11 @@
     "g": "f"
    },
    "setting": "A customs officer stops you on the way out.",
+   "chapter": "komin",
+   "focus": {
+    "t": "Má ég…? Ertu með…?",
+    "en": "Asking permission, and asking what someone has."
+   },
    "signs": [],
    "words": [
     {
@@ -1204,10 +1249,15 @@
    "pic": "🚌",
    "npc": {
     "role": "Sölumaður",
-    "en": "Ticket seller",
+    "en": "Jón, the bus driver",
     "g": "m"
    },
    "setting": "Buying a bus ticket from the airport to Reykjavík.",
+   "chapter": "komin",
+   "focus": {
+    "t": "til + genitive",
+    "en": "Going to a place: til Reykjavíkur. til always takes the genitive."
+   },
    "signs": [],
    "words": [
     {
@@ -1337,10 +1387,15 @@
    "pic": "🏨",
    "npc": {
     "role": "Móttaka",
-    "en": "Receptionist",
+    "en": "Gunna, at the hotel",
     "g": "f"
    },
    "setting": "Checking in at your hotel in the evening.",
+   "chapter": "komin",
+   "focus": {
+    "t": "jú vs já",
+    "en": "Jú is the yes for answering a negative question."
+   },
    "signs": [],
    "words": [
     {
@@ -1452,6 +1507,167 @@
   },
   {
    "intro": false,
+   "id": "um_mig",
+   "is_title": "Hvaðan ertu?",
+   "en_title": "Where are you from?",
+   "pic": "🙋",
+   "npc": {
+    "role": "Gunna",
+    "en": "Gunna, at the hotel",
+    "g": "f"
+   },
+   "setting": "Breakfast at the hotel. Gunna from the front desk sits down with her coffee and asks about you.",
+   "chapter": "komin",
+   "focus": {
+    "t": "frá + dative",
+    "en": "Where you're from: frá Íslandi, frá Bandaríkjunum."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "Bandaríkin",
+     "en": "the United States",
+     "pic": "🇺🇸"
+    },
+    {
+     "is": "Kanada",
+     "en": "Canada",
+     "pic": "🇨🇦"
+    },
+    {
+     "is": "að vinna",
+     "en": "to work",
+     "pic": "💼"
+    },
+    {
+     "is": "skrifstofa",
+     "en": "office",
+     "pic": "🏢"
+    },
+    {
+     "is": "kennari",
+     "en": "teacher",
+     "pic": "🧑‍🏫"
+    },
+    {
+     "is": "fjölskylda",
+     "en": "family",
+     "pic": "👨‍👩‍👧"
+    },
+    {
+     "is": "börn",
+     "en": "children",
+     "pic": "🧒"
+    },
+    {
+     "is": "heima",
+     "en": "at home",
+     "pic": "🏠"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Góðan daginn! Svafstu vel?",
+     "en": "Good morning! Did you sleep well?"
+    },
+    {
+     "spk": "U",
+     "is": "Já, takk. Mjög vel.",
+     "en": "Yes, thanks. Very well."
+    },
+    {
+     "spk": "A",
+     "is": "Hvaðan ertu?",
+     "en": "Where are you from?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég er frá Bandaríkjunum.",
+     "en": "I'm from the United States.",
+     "alts": [
+      {
+       "is": "Ég er frá Kanada.",
+       "en": "I'm from Canada."
+      }
+     ]
+    },
+    {
+     "spk": "A",
+     "is": "Og hvað gerirðu?",
+     "en": "And what do you do?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég vinn á skrifstofu.",
+     "en": "I work in an office.",
+     "alts": [
+      {
+       "is": "Ég er kennari.",
+       "en": "I'm a teacher."
+      }
+     ]
+    },
+    {
+     "spk": "A",
+     "is": "Ertu hér með fjölskyldunni?",
+     "en": "Are you here with your family?"
+    },
+    {
+     "spk": "U",
+     "is": "Nei, konan mín og börnin eru heima.",
+     "en": "No, my wife and the kids are at home.",
+     "alts": [
+      {
+       "is": "Já, með manninum mínum.",
+       "en": "Yes, with my husband."
+      }
+     ]
+    },
+    {
+     "spk": "A",
+     "is": "Gaman að kynnast þér. Ég heiti Gunna.",
+     "en": "Nice to meet you. I'm Gunna."
+    },
+    {
+     "spk": "U",
+     "is": "Gaman að kynnast þér, Gunna.",
+     "en": "Nice to meet you, Gunna."
+    }
+   ],
+   "tips": [
+    {
+     "en": "frá + dative: Ísland → frá Íslandi, Bandaríkin → frá Bandaríkjunum.",
+     "ex": [
+      "Ég er frá Íslandi.",
+      "Ég er frá Bandaríkjunum."
+     ]
+    },
+    {
+     "en": "Jobs need no “a”: Ég er kennari = I'm a teacher.",
+     "ex": [
+      "Ég er kennari.",
+      "Ég er læknir."
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Ég er frá Bandaríkjunum.",
+     "en": "I'm from the United States."
+    },
+    {
+     "is": "Ég vinn á skrifstofu.",
+     "en": "I work in an office."
+    },
+    {
+     "is": "Gaman að kynnast þér.",
+     "en": "Nice to meet you."
+    }
+   ]
+  },
+  {
+   "intro": false,
    "id": "leid",
    "is_title": "Að spyrja til vegar",
    "en_title": "Asking for directions",
@@ -1462,6 +1678,11 @@
     "g": "m"
    },
    "setting": "You're downtown looking for Hallgrímskirkja and the bus stop.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "he, she, it by gender",
+    "en": "Every noun is masculine, feminine or neuter, and the pronoun follows."
+   },
    "signs": [],
    "words": [
     {
@@ -1585,10 +1806,15 @@
    "pic": "☕",
    "npc": {
     "role": "Afgreiðslukona",
-    "en": "Barista",
+    "en": "Helga, at the café",
     "g": "f"
    },
    "setting": "Ordering a coffee and a cinnamon roll.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "The accusative: what you order",
+    "en": "Ég ætla að fá kaffi. The thing you get is the object, in the accusative."
+   },
    "signs": [],
    "words": [
     {
@@ -1713,6 +1939,140 @@
   },
   {
    "intro": false,
+   "id": "bakari",
+   "is_title": "Í bakaríinu",
+   "en_title": "At the bakery",
+   "pic": "🥐",
+   "npc": {
+    "role": "Afgreiðslukona",
+    "en": "Shop assistant",
+    "g": "f"
+   },
+   "setting": "The smell of cardamom pulls you into a bakery on Laugavegur.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "Counting what you order",
+    "en": "tvo snúða, tvær kleinur, tvö brauð: numbers in the accusative."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "bakarí",
+     "en": "bakery",
+     "pic": "🥐"
+    },
+    {
+     "is": "brauð",
+     "en": "bread",
+     "pic": "🍞"
+    },
+    {
+     "is": "snúður",
+     "en": "cinnamon roll",
+     "pic": "🌀"
+    },
+    {
+     "is": "kleina",
+     "en": "twisted doughnut",
+     "pic": "🥨"
+    },
+    {
+     "is": "rúgbrauð",
+     "en": "dark rye bread",
+     "pic": "🍞+🌋"
+    },
+    {
+     "is": "kaka",
+     "en": "cake",
+     "pic": "🍰"
+    },
+    {
+     "is": "súkkulaði",
+     "en": "chocolate",
+     "pic": "🍫"
+    },
+    {
+     "is": "poki",
+     "en": "bag",
+     "pic": "🛍️"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Hæ! Hvað má bjóða þér?",
+     "en": "Hi! What can I get you?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég ætla að fá tvo snúða, takk.",
+     "en": "I'll have two cinnamon rolls, please."
+    },
+    {
+     "spk": "A",
+     "is": "Með súkkulaði?",
+     "en": "With chocolate?"
+    },
+    {
+     "spk": "U",
+     "is": "Já, takk. Og eina kleinu.",
+     "en": "Yes, please. And one kleina."
+    },
+    {
+     "spk": "A",
+     "is": "Eitthvað fleira?",
+     "en": "Anything else?"
+    },
+    {
+     "spk": "U",
+     "is": "Nei, þetta er fínt. Hvað kostar þetta?",
+     "en": "No, that's fine. How much is it?"
+    },
+    {
+     "spk": "A",
+     "is": "Það verða níu hundruð krónur. Viltu poka?",
+     "en": "That'll be nine hundred krónur. Do you want a bag?"
+    },
+    {
+     "spk": "U",
+     "is": "Nei, takk. Ég borða þetta strax!",
+     "en": "No, thanks. I'm eating this right away!"
+    }
+   ],
+   "tips": [
+    {
+     "en": "Two of something: tveir (m), tvær (f), tvö (n). When it's the thing you're getting, masculine tveir becomes tvo.",
+     "ex": [
+      "tvo snúða",
+      "tvær kleinur",
+      "tvö brauð"
+     ]
+    },
+    {
+     "en": "Bakery classics: a snúður is a cinnamon roll, often with chocolate on top; a kleina is a twisted fried doughnut.",
+     "ex": [
+      "snúður",
+      "kleina"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Ég ætla að fá tvo snúða.",
+     "en": "I'll have two cinnamon rolls."
+    },
+    {
+     "is": "Eitthvað fleira?",
+     "en": "Anything else?"
+    },
+    {
+     "is": "Ég borða þetta strax.",
+     "en": "I'm eating this right away."
+    }
+   ]
+  },
+  {
+   "intro": false,
    "id": "bud",
    "is_title": "Í matvörubúðinni",
    "en_title": "At the grocery store",
@@ -1723,6 +2083,11 @@
     "g": "m"
    },
    "setting": "Finding skyr and bread, then paying at the till.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "Where things are: the dative",
+    "en": "í + dative and á + dative say where something is."
+   },
    "signs": [],
    "words": [
     {
@@ -1852,6 +2217,11 @@
     "g": "f"
    },
    "setting": "Icelandic pools have strict rules: shower without your swimsuit before you get in.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "Adjectives after “the”",
+    "en": "heitur pottur but heiti potturinn: adjectives go weak after “the”."
+   },
    "signs": [],
    "words": [
     {
@@ -1960,117 +2330,148 @@
   },
   {
    "intro": false,
-   "id": "bensin",
-   "is_title": "Á bensínstöðinni",
-   "en_title": "At the gas station",
-   "pic": "⛽",
+   "id": "veitingastadur",
+   "is_title": "Út að borða",
+   "en_title": "Dinner out",
+   "pic": "🍽️",
    "npc": {
-    "role": "Afgreiðslumaður",
-    "en": "Attendant",
+    "role": "Þjónn",
+    "en": "Waiter",
     "g": "m"
    },
-   "setting": "On the road south. Checking conditions — and grabbing a hot dog.",
+   "setting": "Your first proper dinner out in Reykjavík. You're two at the table.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "Gæti ég fengið…?",
+    "en": "The polite way to ask for something. The thing goes in the accusative."
+   },
    "signs": [],
    "words": [
     {
-     "is": "bensín",
-     "en": "petrol / gas",
-     "pic": "⛽"
+     "is": "matseðill",
+     "en": "menu",
+     "pic": "📜"
     },
     {
-     "is": "vegur",
-     "en": "road",
-     "pic": "🛣️"
+     "is": "fiskur",
+     "en": "fish",
+     "pic": "🐟"
     },
     {
-     "is": "færð",
-     "en": "road conditions",
-     "pic": "🛣️+🌨️"
+     "is": "lambakjöt",
+     "en": "lamb",
+     "pic": "🐑"
     },
     {
-     "is": "vindur",
-     "en": "wind",
-     "pic": "💨"
+     "is": "súpa",
+     "en": "soup",
+     "pic": "🍲"
     },
     {
-     "is": "hálka",
-     "en": "ice on the road",
-     "pic": "🚗+🧊"
+     "is": "vatn",
+     "en": "water",
+     "pic": "💧"
     },
     {
-     "is": "varlega",
-     "en": "carefully",
-     "pic": "⚠️"
+     "is": "reikningur",
+     "en": "bill",
+     "pic": "🧾"
     },
     {
-     "is": "pylsa",
-     "en": "hot dog",
-     "pic": "🌭"
+     "is": "borð",
+     "en": "table",
+     "pic": "🪑"
     },
     {
-     "is": "bílaleiga",
-     "en": "car rental",
-     "pic": "🚗+🔑"
+     "is": "að mæla með",
+     "en": "to recommend",
+     "pic": "👍"
     }
    ],
    "dialogue": [
     {
-     "spk": "U",
-     "is": "Afsakið, er vegurinn til Víkur opinn?",
-     "en": "Excuse me, is the road to Vík open?"
-    },
-    {
      "spk": "A",
-     "is": "Já, en það er mikill vindur undir Eyjafjöllum. Farðu varlega.",
-     "en": "Yes, but it's very windy below Eyjafjöll. Drive carefully."
+     "is": "Gott kvöld. Borð fyrir hvað marga?",
+     "en": "Good evening. A table for how many?"
     },
     {
      "spk": "U",
-     "is": "Hvar get ég athugað færðina?",
-     "en": "Where can I check the road conditions?"
+     "is": "Fyrir tvo, takk.",
+     "en": "For two, please."
     },
     {
      "spk": "A",
-     "is": "Á vef Vegagerðarinnar.",
-     "en": "On the Road Administration's website."
+     "is": "Gjörið svo vel. Hér er matseðillinn.",
+     "en": "This way, please. Here's the menu."
     },
     {
      "spk": "U",
-     "is": "Takk. Og eina pylsu með öllu, takk!",
-     "en": "Thanks. And one hot dog with everything, please!"
+     "is": "Hvað mælirðu með?",
+     "en": "What do you recommend?"
     },
     {
      "spk": "A",
-     "is": "Ekkert mál.",
-     "en": "No problem."
+     "is": "Fiskur dagsins er mjög góður í kvöld.",
+     "en": "The fish of the day is very good tonight."
+    },
+    {
+     "spk": "U",
+     "is": "Þá ætla ég að fá fiskinn.",
+     "en": "Then I'll have the fish."
+    },
+    {
+     "spk": "A",
+     "is": "Og eitthvað að drekka?",
+     "en": "And something to drink?"
+    },
+    {
+     "spk": "U",
+     "is": "Bara vatn, takk.",
+     "en": "Just water, thanks."
+    },
+    {
+     "spk": "U",
+     "is": "Gætum við fengið reikninginn?",
+     "en": "Could we have the bill?"
+    },
+    {
+     "spk": "A",
+     "is": "Já, auðvitað. Var allt í lagi?",
+     "en": "Yes, of course. Was everything all right?"
+    },
+    {
+     "spk": "U",
+     "is": "Já, þetta var frábært!",
+     "en": "Yes, it was great!"
     }
    ],
    "tips": [
     {
-     "en": "“Pylsa með öllu” — a hot dog with everything (raw and fried onion, ketchup, sweet mustard, remoulade) is practically a national dish.",
+     "en": "“Hvað mælirðu með?” (what do you recommend?) works everywhere: food, hikes, pools.",
      "ex": [
-      "Eina pylsu með öllu."
+      "Hvað mælirðu með?"
      ]
     },
     {
-     "en": "“Farðu varlega” (take care / drive carefully) is also a friendly goodbye.",
+     "en": "Polite asking: “Gætum við fengið…?” = could we have…? The thing goes in the accusative: reikningurinn → reikninginn.",
      "ex": [
-      "Farðu varlega!"
+      "Gætum við fengið reikninginn?",
+      "Gæti ég fengið vatn?"
      ]
     }
    ],
    "build": [
     {
-     "is": "Er vegurinn opinn?",
-     "en": "Is the road open?"
+     "is": "Fyrir tvo, takk.",
+     "en": "For two, please."
     },
     {
-     "is": "Farðu varlega.",
-     "en": "Drive carefully."
+     "is": "Hvað mælirðu með?",
+     "en": "What do you recommend?"
     },
     {
-     "is": "Eina pylsu með öllu, takk.",
-     "en": "One hot dog with everything, please."
+     "is": "Gætum við fengið reikninginn?",
+     "en": "Could we have the bill?"
     }
    ]
   },
@@ -2086,6 +2487,11 @@
     "g": "f"
    },
    "setting": "A friendly local starts chatting with you.",
+   "chapter": "rvk",
+   "focus": {
+    "t": "Mér líkar… (the liker in the dative)",
+    "en": "Some verbs put the person in the dative: mér líkar, mér finnst."
+   },
    "signs": [],
    "words": [
     {
@@ -2204,6 +2610,656 @@
   },
   {
    "intro": false,
+   "id": "bilaleiga",
+   "is_title": "Á bílaleigunni",
+   "en_title": "Renting a car",
+   "pic": "🚙",
+   "npc": {
+    "role": "Starfsmaður",
+    "en": "Rental agent",
+    "g": "m"
+   },
+   "setting": "Time to see the rest of the country. You pick up a rental car.",
+   "chapter": "hringur",
+   "focus": {
+    "t": "Adjectives agree in case",
+    "en": "sjálfskiptur bíll → sjálfskiptan bíl."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "bíll",
+     "en": "car",
+     "pic": "🚗"
+    },
+    {
+     "is": "bílaleiga",
+     "en": "car rental",
+     "pic": "🚗+🔑"
+    },
+    {
+     "is": "ökuskírteini",
+     "en": "driving licence",
+     "pic": "🪪"
+    },
+    {
+     "is": "trygging",
+     "en": "insurance",
+     "pic": "🛡️"
+    },
+    {
+     "is": "lykill",
+     "en": "key",
+     "pic": "🔑"
+    },
+    {
+     "is": "sjálfskiptur",
+     "en": "automatic",
+     "pic": "A"
+    },
+    {
+     "is": "beinskiptur",
+     "en": "manual",
+     "pic": "⚙️"
+    },
+    {
+     "is": "möl",
+     "en": "gravel",
+     "pic": "🪨"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Góðan daginn. Ertu með bókun?",
+     "en": "Good morning. Do you have a booking?"
+    },
+    {
+     "spk": "U",
+     "is": "Já. Ég heiti Smith.",
+     "en": "Yes. My name is Smith."
+    },
+    {
+     "spk": "A",
+     "is": "Má ég sjá ökuskírteinið?",
+     "en": "May I see your driving licence?"
+    },
+    {
+     "spk": "U",
+     "is": "Gjörðu svo vel.",
+     "en": "Here you go."
+    },
+    {
+     "spk": "A",
+     "is": "Viltu sjálfskiptan eða beinskiptan bíl?",
+     "en": "Do you want an automatic or a manual car?"
+    },
+    {
+     "spk": "U",
+     "is": "Sjálfskiptan, takk.",
+     "en": "Automatic, please."
+    },
+    {
+     "spk": "A",
+     "is": "Viltu auka tryggingu? Það er mikil möl á vegunum.",
+     "en": "Do you want extra insurance? There's a lot of gravel on the roads."
+    },
+    {
+     "spk": "U",
+     "is": "Já, ég held það.",
+     "en": "Yes, I think so."
+    },
+    {
+     "spk": "A",
+     "is": "Hér eru lyklarnir. Góða ferð!",
+     "en": "Here are the keys. Have a good trip!"
+    }
+   ],
+   "tips": [
+    {
+     "en": "Adjectives change with the noun's case: sjálfskiptur bíll (nominative), but Ég vil sjálfskiptan bíl (accusative).",
+     "ex": [
+      "sjálfskiptur bíll",
+      "sjálfskiptan bíl"
+     ]
+    },
+    {
+     "en": "Outside town expect gravel roads and sheep on the road. “Farðu varlega” = drive carefully.",
+     "ex": [
+      "Farðu varlega!"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Má ég sjá ökuskírteinið?",
+     "en": "May I see your driving licence?"
+    },
+    {
+     "is": "Sjálfskiptan, takk.",
+     "en": "Automatic, please."
+    },
+    {
+     "is": "Hér eru lyklarnir.",
+     "en": "Here are the keys."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "bensin",
+   "is_title": "Á bensínstöðinni",
+   "en_title": "At the gas station",
+   "pic": "⛽",
+   "npc": {
+    "role": "Afgreiðslumaður",
+    "en": "Attendant",
+    "g": "m"
+   },
+   "setting": "On the road south. Checking conditions — and grabbing a hot dog.",
+   "chapter": "hringur",
+   "focus": {
+    "t": "Everyday imperatives",
+    "en": "Farðu varlega! Commands you'll hear on the road."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "bensín",
+     "en": "petrol / gas",
+     "pic": "⛽"
+    },
+    {
+     "is": "vegur",
+     "en": "road",
+     "pic": "🛣️"
+    },
+    {
+     "is": "færð",
+     "en": "road conditions",
+     "pic": "🛣️+🌨️"
+    },
+    {
+     "is": "vindur",
+     "en": "wind",
+     "pic": "💨"
+    },
+    {
+     "is": "hálka",
+     "en": "ice on the road",
+     "pic": "🚗+🧊"
+    },
+    {
+     "is": "varlega",
+     "en": "carefully",
+     "pic": "⚠️"
+    },
+    {
+     "is": "pylsa",
+     "en": "hot dog",
+     "pic": "🌭"
+    },
+    {
+     "is": "bílaleiga",
+     "en": "car rental",
+     "pic": "🚗+🔑"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "U",
+     "is": "Afsakið, er vegurinn til Víkur opinn?",
+     "en": "Excuse me, is the road to Vík open?"
+    },
+    {
+     "spk": "A",
+     "is": "Já, en það er mikill vindur undir Eyjafjöllum. Farðu varlega.",
+     "en": "Yes, but it's very windy below Eyjafjöll. Drive carefully."
+    },
+    {
+     "spk": "U",
+     "is": "Hvar get ég athugað færðina?",
+     "en": "Where can I check the road conditions?"
+    },
+    {
+     "spk": "A",
+     "is": "Á vef Vegagerðarinnar.",
+     "en": "On the Road Administration's website."
+    },
+    {
+     "spk": "U",
+     "is": "Takk. Og eina pylsu með öllu, takk!",
+     "en": "Thanks. And one hot dog with everything, please!"
+    },
+    {
+     "spk": "A",
+     "is": "Ekkert mál.",
+     "en": "No problem."
+    }
+   ],
+   "tips": [
+    {
+     "en": "“Pylsa með öllu” — a hot dog with everything (raw and fried onion, ketchup, sweet mustard, remoulade) is practically a national dish.",
+     "ex": [
+      "Eina pylsu með öllu."
+     ]
+    },
+    {
+     "en": "“Farðu varlega” (take care / drive carefully) is also a friendly goodbye.",
+     "ex": [
+      "Farðu varlega!"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Er vegurinn opinn?",
+     "en": "Is the road open?"
+    },
+    {
+     "is": "Farðu varlega.",
+     "en": "Drive carefully."
+    },
+    {
+     "is": "Eina pylsu með öllu, takk.",
+     "en": "One hot dog with everything, please."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "lokad",
+   "is_title": "Vegurinn er lokaður",
+   "en_title": "The road is closed",
+   "pic": "⛔",
+   "npc": {
+    "role": "Jón",
+    "en": "Jón, the bus driver",
+    "g": "m"
+   },
+   "setting": "In Vík a sign says the road east is closed. In the café you spot a familiar face: Jón, who drove your bus from the airport.",
+   "chapter": "hringur",
+   "focus": {
+    "t": "Closed, open: gender agreement",
+    "en": "lokaður, lokuð, lokað follow the noun's gender."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "vegur",
+     "en": "road",
+     "pic": "🛣️"
+    },
+    {
+     "is": "lokaður",
+     "en": "closed",
+     "pic": "⛔"
+    },
+    {
+     "is": "opinn",
+     "en": "open",
+     "pic": "✅"
+    },
+    {
+     "is": "veður",
+     "en": "weather",
+     "pic": "🌦️"
+    },
+    {
+     "is": "stormur",
+     "en": "storm",
+     "pic": "🌪️"
+    },
+    {
+     "is": "snjór",
+     "en": "snow",
+     "pic": "❄️"
+    },
+    {
+     "is": "spá",
+     "en": "forecast",
+     "pic": "📈"
+    },
+    {
+     "is": "að gista",
+     "en": "to stay the night",
+     "pic": "🛌"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Nei, hæ! Er þetta ekki þú úr rútunni?",
+     "en": "Hey, hi! Isn't that you from the bus?"
+    },
+    {
+     "spk": "U",
+     "is": "Jú! Jón, er það ekki?",
+     "en": "Yes! Jón, isn't it?"
+    },
+    {
+     "spk": "A",
+     "is": "Jú. Hvert ertu að fara?",
+     "en": "That's right. Where are you heading?"
+    },
+    {
+     "spk": "U",
+     "is": "Austur. En vegurinn er lokaður.",
+     "en": "East. But the road is closed."
+    },
+    {
+     "spk": "A",
+     "is": "Já, það er stormur á Mýrdalssandi.",
+     "en": "Yes, there's a storm on Mýrdalssandur."
+    },
+    {
+     "spk": "U",
+     "is": "Hvenær opnar hann aftur?",
+     "en": "When does it open again?"
+    },
+    {
+     "spk": "A",
+     "is": "Kannski á morgun. Skoðaðu veðurspána á vedur.is.",
+     "en": "Maybe tomorrow. Check the forecast on vedur.is."
+    },
+    {
+     "spk": "U",
+     "is": "Takk. Hvar get ég gist í nótt?",
+     "en": "Thanks. Where can I stay tonight?"
+    },
+    {
+     "spk": "A",
+     "is": "Systir mín á gistiheimili hérna rétt hjá. Ég hringi í hana.",
+     "en": "My sister has a guesthouse right near here. I'll call her."
+    }
+   ],
+   "tips": [
+    {
+     "en": "Closed and open change with gender: vegurinn er lokaður (m), búðin er lokuð (f), safnið er lokað (n).",
+     "ex": [
+      "Vegurinn er lokaður.",
+      "Búðin er lokuð."
+     ]
+    },
+    {
+     "en": "In winter, check vedur.is before every drive. Roads can close fast in a storm.",
+     "ex": [
+      "Hvernig er spáin?"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Vegurinn er lokaður.",
+     "en": "The road is closed."
+    },
+    {
+     "is": "Hvenær opnar hann aftur?",
+     "en": "When does it open again?"
+    },
+    {
+     "is": "Hvar get ég gist í nótt?",
+     "en": "Where can I stay tonight?"
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "gistiheimili",
+   "is_title": "Á gistiheimilinu",
+   "en_title": "The countryside guesthouse",
+   "pic": "🏡",
+   "npc": {
+    "role": "Sigga",
+    "en": "Sigga, Jón's sister",
+    "g": "f"
+   },
+   "setting": "Sigga's guesthouse sits alone under a mountain. It's dark by four o'clock.",
+   "chapter": "hringur",
+   "focus": {
+    "t": "eiga: to own, to have",
+    "en": "Áttu laust herbergi? Do you have a free room?"
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "gistiheimili",
+     "en": "guesthouse",
+     "pic": "🏡"
+    },
+    {
+     "is": "herbergi",
+     "en": "room",
+     "pic": "🚪"
+    },
+    {
+     "is": "rúm",
+     "en": "bed",
+     "pic": "🛏️"
+    },
+    {
+     "is": "sturta",
+     "en": "shower",
+     "pic": "🚿"
+    },
+    {
+     "is": "kvöldmatur",
+     "en": "dinner",
+     "pic": "🍲"
+    },
+    {
+     "is": "norðurljós",
+     "en": "northern lights",
+     "pic": "🌌"
+    },
+    {
+     "is": "heiðskírt",
+     "en": "clear sky",
+     "pic": "✨"
+    },
+    {
+     "is": "skýjað",
+     "en": "cloudy",
+     "pic": "☁️"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Velkomin! Jón bróðir minn sagði mér frá þér.",
+     "en": "Welcome! My brother Jón told me about you."
+    },
+    {
+     "spk": "U",
+     "is": "Takk kærlega. Áttu laust herbergi?",
+     "en": "Thank you so much. Do you have a free room?"
+    },
+    {
+     "spk": "A",
+     "is": "Já, eitt herbergi með sturtu. Kvöldmatur er klukkan sjö.",
+     "en": "Yes, one room with a shower. Dinner is at seven."
+    },
+    {
+     "spk": "U",
+     "is": "Frábært. Er hægt að sjá norðurljósin hér?",
+     "en": "Great. Can you see the northern lights here?"
+    },
+    {
+     "spk": "A",
+     "is": "Ef það er heiðskírt, já. Ég banka á hurðina ef þau koma.",
+     "en": "If the sky is clear, yes. I'll knock on your door if they come."
+    },
+    {
+     "spk": "U",
+     "is": "Takk! Ég vil ekki missa af þeim.",
+     "en": "Thanks! I don't want to miss them."
+    }
+   ],
+   "tips": [
+    {
+     "en": "Clear sky = heiðskírt. Cloudy = skýjað. The northern lights need both dark and a clear sky.",
+     "ex": [
+      "Það er heiðskírt.",
+      "Það er skýjað."
+     ]
+    },
+    {
+     "en": "“Áttu…?” (do you have…?) comes from “eiga”, to own: Áttu laust herbergi?",
+     "ex": [
+      "Áttu laust herbergi?"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Áttu laust herbergi?",
+     "en": "Do you have a free room?"
+    },
+    {
+     "is": "Er hægt að sjá norðurljósin hér?",
+     "en": "Can you see the northern lights here?"
+    },
+    {
+     "is": "Ég vil ekki missa af þeim.",
+     "en": "I don't want to miss them."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "ganga",
+   "is_title": "Í gönguferð",
+   "en_title": "A guided hike",
+   "pic": "🥾",
+   "npc": {
+    "role": "Ari",
+    "en": "Ari, the guide",
+    "g": "m"
+   },
+   "setting": "Sigga's son Ari guides glacier walks. You join his group in the morning.",
+   "chapter": "hringur",
+   "focus": {
+    "t": "Talking to a group (þið)",
+    "en": "farðu → farið, sjáðu → sjáið."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "fjall",
+     "en": "mountain",
+     "pic": "⛰️"
+    },
+    {
+     "is": "jökull",
+     "en": "glacier",
+     "pic": "🧊"
+    },
+    {
+     "is": "foss",
+     "en": "waterfall",
+     "pic": "💦"
+    },
+    {
+     "is": "leiðsögumaður",
+     "en": "guide",
+     "pic": "🧭"
+    },
+    {
+     "is": "gönguskór",
+     "en": "hiking boots",
+     "pic": "🥾"
+    },
+    {
+     "is": "hálka",
+     "en": "ice on the ground",
+     "pic": "⚠️"
+    },
+    {
+     "is": "varlega",
+     "en": "carefully",
+     "pic": "🐢"
+    },
+    {
+     "is": "mynd",
+     "en": "photo",
+     "pic": "📷"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Halló öll! Ég heiti Ari og ég er leiðsögumaðurinn ykkar í dag.",
+     "en": "Hello everyone! I'm Ari and I'm your guide today."
+    },
+    {
+     "spk": "U",
+     "is": "Hvað er gangan löng?",
+     "en": "How long is the hike?"
+    },
+    {
+     "spk": "A",
+     "is": "Um það bil þrír tímar. Við göngum upp að jöklinum.",
+     "en": "About three hours. We walk up to the glacier."
+    },
+    {
+     "spk": "U",
+     "is": "Er hún erfið?",
+     "en": "Is it hard?"
+    },
+    {
+     "spk": "A",
+     "is": "Nei, ekki mjög. En það er hálka, svo farið varlega.",
+     "en": "No, not very. But it's icy, so go carefully."
+    },
+    {
+     "spk": "U",
+     "is": "Má ég taka mynd hérna?",
+     "en": "May I take a photo here?"
+    },
+    {
+     "spk": "A",
+     "is": "Já, endilega! Sjáið þið fossinn þarna?",
+     "en": "Yes, go ahead! Do you see the waterfall over there?"
+    },
+    {
+     "spk": "U",
+     "is": "Vá, hann er svo fallegur!",
+     "en": "Wow, it's so beautiful!"
+    }
+   ],
+   "tips": [
+    {
+     "en": "Talking to a group uses þið: farðu → farið, sjáðu → sjáið.",
+     "ex": [
+      "Farið varlega!",
+      "Sjáið þið fossinn?"
+     ]
+    },
+    {
+     "en": "Things are he, she or it by grammatical gender: the waterfall (foss) is “hann”, the hike (ganga) is “hún”.",
+     "ex": [
+      "Hann er fallegur.",
+      "Hún er erfið."
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Hvað er gangan löng?",
+     "en": "How long is the hike?"
+    },
+    {
+     "is": "Má ég taka mynd hérna?",
+     "en": "May I take a photo here?"
+    },
+    {
+     "is": "Hann er svo fallegur!",
+     "en": "It's so beautiful!"
+    }
+   ]
+  },
+  {
+   "intro": false,
    "id": "apotek",
    "is_title": "Í apótekinu",
    "en_title": "At the pharmacy",
@@ -2214,6 +3270,11 @@
     "g": "f"
    },
    "setting": "You've got a headache, and you want to know the emergency number.",
+   "chapter": "hringur",
+   "focus": {
+    "t": "Ég er með… for aches",
+    "en": "Ég er með hausverk = I have a headache."
+   },
    "signs": [],
    "words": [
     {
@@ -2318,6 +3379,1059 @@
      "en": "I need help."
     }
    ]
+  },
+  {
+   "intro": false,
+   "id": "postkort",
+   "is_title": "Póstkort heim",
+   "en_title": "A postcard home",
+   "pic": "💌",
+   "npc": {
+    "role": "Póstkort",
+    "en": "Your postcard",
+    "g": "n"
+   },
+   "setting": "Back in Reykjavík you write a postcard home. Everything you tell is in the past.",
+   "chapter": "saga",
+   "focus": {
+    "t": "The past tense",
+    "en": "borðaði, keypti (regular) and fór, sá (vowel change)."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "í gær",
+     "en": "yesterday",
+     "pic": "⏪"
+    },
+    {
+     "is": "póstkort",
+     "en": "postcard",
+     "pic": "💌"
+    },
+    {
+     "is": "frímerki",
+     "en": "stamp",
+     "pic": "📮"
+    },
+    {
+     "is": "að sakna",
+     "en": "to miss",
+     "pic": "💭"
+    },
+    {
+     "is": "kveðja",
+     "en": "greeting",
+     "pic": "👋"
+    },
+    {
+     "is": "mánudagur",
+     "en": "Monday",
+     "pic": "📅"
+    },
+    {
+     "is": "að keyra",
+     "en": "to drive",
+     "pic": "🚗"
+    },
+    {
+     "is": "peysa",
+     "en": "sweater",
+     "pic": "🧶"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "U",
+     "is": "Kæra fjölskylda!",
+     "en": "Dear family!"
+    },
+    {
+     "spk": "U",
+     "is": "Ég kom til Reykjavíkur á mánudaginn.",
+     "en": "I arrived in Reykjavík on Monday."
+    },
+    {
+     "spk": "U",
+     "is": "Ég borðaði fisk og keypti íslenska peysu.",
+     "en": "I ate fish and bought an Icelandic sweater."
+    },
+    {
+     "spk": "U",
+     "is": "Í gær fór ég í sund og keyrði svo austur.",
+     "en": "Yesterday I went swimming and then drove east."
+    },
+    {
+     "spk": "U",
+     "is": "Vegurinn lokaðist vegna storms, en ég sá norðurljósin!",
+     "en": "The road closed because of a storm, but I saw the northern lights!"
+    },
+    {
+     "spk": "U",
+     "is": "Ég sakna ykkar. Bestu kveðjur.",
+     "en": "I miss you. Best wishes."
+    }
+   ],
+   "tips": [
+    {
+     "en": "Most verbs make the past with -aði, -ði or -ti: borða → borðaði, keyra → keyrði, kaupa → keypti.",
+     "ex": [
+      "Ég borðaði fisk.",
+      "Ég keypti peysu."
+     ]
+    },
+    {
+     "en": "Some verbs change their vowel instead, like English sing → sang: fara → fór, sjá → sá, koma → kom.",
+     "ex": [
+      "Ég fór í sund.",
+      "Ég sá norðurljósin!"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Í gær fór ég í sund.",
+     "en": "Yesterday I went swimming."
+    },
+    {
+     "is": "Ég sá norðurljósin!",
+     "en": "I saw the northern lights!"
+    },
+    {
+     "is": "Ég sakna ykkar.",
+     "en": "I miss you."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "hvad_gerdir",
+   "is_title": "Hvað gerðirðu?",
+   "en_title": "What did you do?",
+   "pic": "🗣️",
+   "npc": {
+    "role": "Helga",
+    "en": "Helga, at the café",
+    "g": "f"
+   },
+   "setting": "Your usual café. Helga recognises you and wants to hear about the trip.",
+   "chapter": "saga",
+   "focus": {
+    "t": "Asking about the past",
+    "en": "Hvað gerðirðu? Fórstu? Hvernig var?"
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "helgi",
+     "en": "weekend",
+     "pic": "📅"
+    },
+    {
+     "is": "ferð",
+     "en": "trip",
+     "pic": "🧳"
+    },
+    {
+     "is": "gaman",
+     "en": "fun",
+     "pic": "😄"
+    },
+    {
+     "is": "þreyttur",
+     "en": "tired",
+     "pic": "😴"
+    },
+    {
+     "is": "að hitta",
+     "en": "to meet",
+     "pic": "🤝"
+    },
+    {
+     "is": "hestur",
+     "en": "horse",
+     "pic": "🐴"
+    },
+    {
+     "is": "bráðum",
+     "en": "soon",
+     "pic": "⏳"
+    },
+    {
+     "is": "lengur",
+     "en": "longer",
+     "pic": "➕"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Hæ, þú aftur! Hvað gerðirðu um helgina?",
+     "en": "Hi, you again! What did you do at the weekend?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég fór austur til Víkur.",
+     "en": "I went east to Vík."
+    },
+    {
+     "spk": "A",
+     "is": "Og hvernig var?",
+     "en": "And how was it?"
+    },
+    {
+     "spk": "U",
+     "is": "Frábært! Ég fór í gönguferð og sá jökul.",
+     "en": "Great! I went on a hike and saw a glacier."
+    },
+    {
+     "spk": "A",
+     "is": "Fórstu líka á hestbak?",
+     "en": "Did you go horse riding too?"
+    },
+    {
+     "spk": "U",
+     "is": "Nei, en ég hitti marga hesta á veginum.",
+     "en": "No, but I met lots of horses on the road."
+    },
+    {
+     "spk": "A",
+     "is": "Ha ha! Ætlarðu að fara heim bráðum?",
+     "en": "Ha ha! Are you going home soon?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég veit það ekki. Mig langar að vera lengur.",
+     "en": "I don't know. I'd like to stay longer."
+    }
+   ],
+   "tips": [
+    {
+     "en": "“Hvernig var?” (how was it?) Answer with var: Það var frábært, gaman, kalt…",
+     "ex": [
+      "Það var gaman.",
+      "Það var kalt."
+     ]
+    },
+    {
+     "en": "Past-tense questions glue þú on too: fórst þú → fórstu, gerðir þú → gerðirðu.",
+     "ex": [
+      "Fórstu á hestbak?",
+      "Hvað gerðirðu?"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Ég fór austur til Víkur.",
+     "en": "I went east to Vík."
+    },
+    {
+     "is": "Það var frábært!",
+     "en": "It was great!"
+    },
+    {
+     "is": "Mig langar að vera lengur.",
+     "en": "I'd like to stay longer."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "plon",
+   "is_title": "Plön",
+   "en_title": "Making plans",
+   "pic": "🗺️",
+   "npc": {
+    "role": "Gunna",
+    "en": "Gunna, at the hotel",
+    "g": "f"
+   },
+   "setting": "Checkout day. Gunna assumes you're flying home tomorrow.",
+   "chapter": "saga",
+   "focus": {
+    "t": "ætla að = going to",
+    "en": "Plans for the future: Ég ætla að vera lengur."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "að flytja",
+     "en": "to move (house)",
+     "pic": "📦"
+    },
+    {
+     "is": "íbúð",
+     "en": "flat, apartment",
+     "pic": "🏢"
+    },
+    {
+     "is": "mánuður",
+     "en": "month",
+     "pic": "🗓️"
+    },
+    {
+     "is": "næsta sumar",
+     "en": "next summer",
+     "pic": "☀️"
+    },
+    {
+     "is": "að læra",
+     "en": "to learn",
+     "pic": "📚"
+    },
+    {
+     "is": "vinkona",
+     "en": "friend (female)",
+     "pic": "👭"
+    },
+    {
+     "is": "að leigja",
+     "en": "to rent",
+     "pic": "🔑"
+    },
+    {
+     "is": "kannski",
+     "en": "maybe",
+     "pic": "🤷"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Svo þú ferð heim á morgun?",
+     "en": "So you're going home tomorrow?"
+    },
+    {
+     "spk": "U",
+     "is": "Nei! Ég ætla að vera lengur.",
+     "en": "No! I'm going to stay longer."
+    },
+    {
+     "spk": "A",
+     "is": "Í alvöru? Hvað lengi?",
+     "en": "Really? How long?"
+    },
+    {
+     "spk": "U",
+     "is": "Kannski í nokkra mánuði. Ég ætla að læra íslensku.",
+     "en": "Maybe a few months. I'm going to learn Icelandic."
+    },
+    {
+     "spk": "A",
+     "is": "Frábært! Hvar ætlarðu að búa?",
+     "en": "Great! Where are you going to live?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég veit það ekki. Ég þarf að finna íbúð.",
+     "en": "I don't know. I need to find a flat."
+    },
+    {
+     "spk": "A",
+     "is": "Vinkona mín leigir út íbúð í Vesturbænum. Ég skal tala við hana.",
+     "en": "A friend of mine rents out a flat in Vesturbær. I'll talk to her."
+    },
+    {
+     "spk": "U",
+     "is": "Í alvöru? Takk, Gunna!",
+     "en": "Really? Thanks, Gunna!"
+    }
+   ],
+   "tips": [
+    {
+     "en": "Plans: ætla að + a verb. Ég ætla að læra = I'm going to learn.",
+     "ex": [
+      "Ég ætla að vera lengur.",
+      "Ég ætla að læra íslensku."
+     ]
+    },
+    {
+     "en": "“Ég skal…” is a promise: I'll do it (for you).",
+     "ex": [
+      "Ég skal tala við hana."
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Ég ætla að vera lengur.",
+     "en": "I'm going to stay longer."
+    },
+    {
+     "is": "Ég þarf að finna íbúð.",
+     "en": "I need to find a flat."
+    },
+    {
+     "is": "Ég ætla að læra íslensku.",
+     "en": "I'm going to learn Icelandic."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "ibud",
+   "is_title": "Að skoða íbúð",
+   "en_title": "Viewing a flat",
+   "pic": "🔑",
+   "npc": {
+    "role": "Lilja",
+    "en": "Lilja, Gunna's friend",
+    "g": "f"
+   },
+   "setting": "Gunna's friend Lilja shows you a small flat in Vesturbær, near the sea.",
+   "chapter": "heima",
+   "focus": {
+    "t": "Mér líst vel á…",
+    "en": "Another dative-person verb: I like the look of it."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "eldhús",
+     "en": "kitchen",
+     "pic": "🍳"
+    },
+    {
+     "is": "stofa",
+     "en": "living room",
+     "pic": "🛋️"
+    },
+    {
+     "is": "svefnherbergi",
+     "en": "bedroom",
+     "pic": "🛏️"
+    },
+    {
+     "is": "leiga",
+     "en": "rent",
+     "pic": "💶"
+    },
+    {
+     "is": "þvottavél",
+     "en": "washing machine",
+     "pic": "🧺"
+    },
+    {
+     "is": "kjallari",
+     "en": "basement",
+     "pic": "⬇️"
+    },
+    {
+     "is": "hiti",
+     "en": "heating",
+     "pic": "♨️"
+    },
+    {
+     "is": "rafmagn",
+     "en": "electricity",
+     "pic": "⚡"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Komdu inn! Hér er stofan og eldhúsið.",
+     "en": "Come in! Here's the living room and the kitchen."
+    },
+    {
+     "spk": "U",
+     "is": "Hvað er íbúðin stór?",
+     "en": "How big is the flat?"
+    },
+    {
+     "spk": "A",
+     "is": "Sextíu fermetrar. Eitt svefnherbergi.",
+     "en": "Sixty square metres. One bedroom."
+    },
+    {
+     "spk": "U",
+     "is": "Hvað kostar leigan á mánuði?",
+     "en": "How much is the rent per month?"
+    },
+    {
+     "spk": "A",
+     "is": "Tvö hundruð og fimmtíu þúsund. Hiti og rafmagn eru innifalin.",
+     "en": "Two hundred and fifty thousand. Heating and electricity are included."
+    },
+    {
+     "spk": "U",
+     "is": "Er þvottavél hérna?",
+     "en": "Is there a washing machine?"
+    },
+    {
+     "spk": "A",
+     "is": "Já, í kjallaranum. Hún er sameiginleg.",
+     "en": "Yes, in the basement. It's shared."
+    },
+    {
+     "spk": "U",
+     "is": "Mér líst vel á hana. Ég tek hana!",
+     "en": "I like it. I'll take it!"
+    }
+   ],
+   "tips": [
+    {
+     "en": "“Mér líst vel á…” = I like the look of… Like “mér líkar”, the person liking goes in the dative.",
+     "ex": [
+      "Mér líst vel á hana.",
+      "Mér líst vel á það."
+     ]
+    },
+    {
+     "en": "Per month, per day, per night: á mánuði, á dag, á nótt.",
+     "ex": [
+      "á mánuði",
+      "á nótt"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Hvað kostar leigan á mánuði?",
+     "en": "How much is the rent per month?"
+    },
+    {
+     "is": "Mér líst vel á hana.",
+     "en": "I like it."
+    },
+    {
+     "is": "Ég tek hana!",
+     "en": "I'll take it!"
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "matarbod",
+   "is_title": "Matarboð",
+   "en_title": "Invited to dinner",
+   "pic": "🍖",
+   "npc": {
+    "role": "Gunna",
+    "en": "Gunna",
+    "g": "f"
+   },
+   "setting": "Gunna invites you to Sunday dinner with her family.",
+   "chapter": "heima",
+   "focus": {
+    "t": "Fáðu þér… / Takk fyrir mig",
+    "en": "Guest phrases for an Icelandic home."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "matarboð",
+     "en": "dinner party",
+     "pic": "🍽️"
+    },
+    {
+     "is": "gjöf",
+     "en": "gift",
+     "pic": "🎁"
+    },
+    {
+     "is": "lambalæri",
+     "en": "leg of lamb",
+     "pic": "🍖"
+    },
+    {
+     "is": "kartöflur",
+     "en": "potatoes",
+     "pic": "🥔"
+    },
+    {
+     "is": "sósa",
+     "en": "sauce, gravy",
+     "pic": "🥣"
+    },
+    {
+     "is": "skór",
+     "en": "shoes",
+     "pic": "👞"
+    },
+    {
+     "is": "að smakka",
+     "en": "to taste",
+     "pic": "👅"
+    },
+    {
+     "is": "skál",
+     "en": "cheers",
+     "pic": "🥂"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Velkomin! Komdu inn. Skórnir mega vera hér.",
+     "en": "Welcome! Come in. Your shoes can stay here."
+    },
+    {
+     "spk": "U",
+     "is": "Takk fyrir boðið. Ég kom með smá gjöf.",
+     "en": "Thanks for the invitation. I brought a little gift."
+    },
+    {
+     "spk": "A",
+     "is": "Æ, takk! Þetta var óþarfi.",
+     "en": "Oh, thank you! You didn't need to."
+    },
+    {
+     "spk": "A",
+     "is": "Gjörðu svo vel, fáðu þér lambalæri.",
+     "en": "Go ahead, help yourself to the lamb."
+    },
+    {
+     "spk": "U",
+     "is": "Mmm, þetta er rosalega gott!",
+     "en": "Mmm, this is really good!"
+    },
+    {
+     "spk": "A",
+     "is": "Viltu meiri sósu?",
+     "en": "Would you like more gravy?"
+    },
+    {
+     "spk": "U",
+     "is": "Já, takk! Þetta er besta lambakjöt sem ég hef smakkað.",
+     "en": "Yes, please! This is the best lamb I've ever tasted."
+    },
+    {
+     "spk": "A",
+     "is": "Skál!",
+     "en": "Cheers!"
+    },
+    {
+     "spk": "U",
+     "is": "Skál! Takk fyrir mig.",
+     "en": "Cheers! Thanks for having me."
+    }
+   ],
+   "tips": [
+    {
+     "en": "“Takk fyrir mig” (lit. thanks for me) is what you say after a meal or a visit.",
+     "ex": [
+      "Takk fyrir mig."
+     ]
+    },
+    {
+     "en": "“Fáðu þér…” = help yourself to… (lit. get yourself…). And shoes come off at the door.",
+     "ex": [
+      "Fáðu þér kaffi.",
+      "Skórnir mega vera hér."
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Takk fyrir boðið.",
+     "en": "Thanks for the invitation."
+    },
+    {
+     "is": "Þetta er rosalega gott!",
+     "en": "This is really good!"
+    },
+    {
+     "is": "Takk fyrir mig.",
+     "en": "Thanks for having me."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "simtal",
+   "is_title": "Að panta tíma",
+   "en_title": "Booking an appointment",
+   "pic": "📞",
+   "npc": {
+    "role": "Móttaka",
+    "en": "Health centre reception",
+    "g": "f"
+   },
+   "setting": "You've had a cough for a week. You phone the local health centre.",
+   "chapter": "heima",
+   "focus": {
+    "t": "Telling the time",
+    "en": "klukkan tvö, hálf þrjú."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "heilsugæsla",
+     "en": "health centre",
+     "pic": "🏥"
+    },
+    {
+     "is": "læknir",
+     "en": "doctor",
+     "pic": "🩺"
+    },
+    {
+     "is": "tími",
+     "en": "appointment, time",
+     "pic": "🕑"
+    },
+    {
+     "is": "sími",
+     "en": "phone",
+     "pic": "📞"
+    },
+    {
+     "is": "kennitala",
+     "en": "ID number",
+     "pic": "🔢"
+    },
+    {
+     "is": "á morgun",
+     "en": "tomorrow",
+     "pic": "⏩"
+    },
+    {
+     "is": "klukkan",
+     "en": "o'clock",
+     "pic": "🕑"
+    },
+    {
+     "is": "að henta",
+     "en": "to suit",
+     "pic": "👌"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Heilsugæslan, góðan dag.",
+     "en": "Health centre, good day."
+    },
+    {
+     "spk": "U",
+     "is": "Góðan dag. Ég vil panta tíma hjá lækni.",
+     "en": "Good day. I'd like to book an appointment with a doctor."
+    },
+    {
+     "spk": "A",
+     "is": "Hver er kennitalan þín?",
+     "en": "What's your ID number?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég er ekki með kennitölu enn.",
+     "en": "I don't have an ID number yet."
+    },
+    {
+     "spk": "A",
+     "is": "Allt í lagi. Hvað heitirðu?",
+     "en": "All right. What's your name?"
+    },
+    {
+     "spk": "U",
+     "is": "Ég heiti Sam Smith.",
+     "en": "My name is Sam Smith."
+    },
+    {
+     "spk": "A",
+     "is": "Geturðu komið á morgun klukkan tvö?",
+     "en": "Can you come tomorrow at two?"
+    },
+    {
+     "spk": "U",
+     "is": "Já, það hentar vel.",
+     "en": "Yes, that suits me fine."
+    },
+    {
+     "spk": "A",
+     "is": "Fínt. Sjáumst þá.",
+     "en": "Good. See you then."
+    }
+   ],
+   "tips": [
+    {
+     "en": "The kennitala, your Icelandic ID number, is used for almost everything: doctors, banks, phone plans.",
+     "ex": [
+      "Hver er kennitalan þín?"
+     ]
+    },
+    {
+     "en": "Times: klukkan tvö = two o'clock. Half past two is “hálf þrjú” (lit. half three!).",
+     "ex": [
+      "klukkan tvö",
+      "hálf þrjú"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Ég vil panta tíma hjá lækni.",
+     "en": "I'd like to book a doctor's appointment."
+    },
+    {
+     "is": "Ég er ekki með kennitölu enn.",
+     "en": "I don't have an ID number yet."
+    },
+    {
+     "is": "Það hentar vel.",
+     "en": "That suits me fine."
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "jol",
+   "is_title": "Gleðileg jól",
+   "en_title": "Christmas Eve",
+   "pic": "🎄",
+   "npc": {
+    "role": "Gunna",
+    "en": "Gunna",
+    "g": "f"
+   },
+   "setting": "Six o'clock on 24 December. The church bells ring and Christmas begins at Gunna's.",
+   "chapter": "heima",
+   "focus": {
+    "t": "fá → fékk, eiga að",
+    "en": "Ég fékk möndluna. Ég á að lesa = I'm supposed to read."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "jól",
+     "en": "Christmas",
+     "pic": "🎄"
+    },
+    {
+     "is": "aðfangadagur",
+     "en": "Christmas Eve",
+     "pic": "🕕"
+    },
+    {
+     "is": "pakki",
+     "en": "present (parcel)",
+     "pic": "🎁"
+    },
+    {
+     "is": "jólatré",
+     "en": "Christmas tree",
+     "pic": "🎄"
+    },
+    {
+     "is": "kerti",
+     "en": "candle",
+     "pic": "🕯️"
+    },
+    {
+     "is": "möndlugrautur",
+     "en": "rice pudding with an almond",
+     "pic": "🍚"
+    },
+    {
+     "is": "mandla",
+     "en": "almond",
+     "pic": "🌰"
+    },
+    {
+     "is": "bók",
+     "en": "book",
+     "pic": "📖"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Gleðileg jól! Klukkan er sex, jólin eru komin.",
+     "en": "Merry Christmas! It's six o'clock, Christmas is here."
+    },
+    {
+     "spk": "U",
+     "is": "Gleðileg jól! Takk fyrir að bjóða mér.",
+     "en": "Merry Christmas! Thanks for inviting me."
+    },
+    {
+     "spk": "A",
+     "is": "Fáðu þér möndlugraut. Sá sem fær möndluna fær gjöf.",
+     "en": "Have some rice pudding. Whoever gets the almond gets a present."
+    },
+    {
+     "spk": "U",
+     "is": "Ég fékk möndluna!",
+     "en": "I got the almond!"
+    },
+    {
+     "spk": "A",
+     "is": "Til hamingju! Og hér er pakki frá okkur.",
+     "en": "Congratulations! And here's a present from us."
+    },
+    {
+     "spk": "U",
+     "is": "Bók! Ég á að lesa hana í kvöld, er það ekki?",
+     "en": "A book! I'm supposed to read it tonight, aren't I?"
+    },
+    {
+     "spk": "A",
+     "is": "Jú, með súkkulaði uppi í rúmi. Það er hefð.",
+     "en": "Yes, with chocolate, in bed. It's tradition."
+    }
+   ],
+   "tips": [
+    {
+     "en": "Christmas starts at six in the evening on 24 December (aðfangadagur), when the bells ring.",
+     "ex": [
+      "Gleðileg jól!"
+     ]
+    },
+    {
+     "en": "Books are the classic gift. The pre-Christmas wave of new books is the jólabókaflóð, the Christmas book flood.",
+     "ex": [
+      "jólabókaflóð"
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Gleðileg jól!",
+     "en": "Merry Christmas!"
+    },
+    {
+     "is": "Takk fyrir að bjóða mér.",
+     "en": "Thanks for inviting me."
+    },
+    {
+     "is": "Ég fékk möndluna!",
+     "en": "I got the almond!"
+    }
+   ]
+  },
+  {
+   "intro": false,
+   "id": "thorrablot",
+   "is_title": "Þorrablót",
+   "en_title": "The midwinter feast",
+   "pic": "🦈",
+   "npc": {
+    "role": "Ari",
+    "en": "Ari",
+    "g": "m"
+   },
+   "setting": "February. Ari takes you to a þorrablót, the midwinter feast of old preserved foods.",
+   "chapter": "heima",
+   "focus": {
+    "t": "verða að = have to",
+    "en": "Þú verður að smakka hann."
+   },
+   "signs": [],
+   "words": [
+    {
+     "is": "þorramatur",
+     "en": "midwinter food",
+     "pic": "🍱"
+    },
+    {
+     "is": "hákarl",
+     "en": "fermented shark",
+     "pic": "🦈"
+    },
+    {
+     "is": "svið",
+     "en": "singed sheep's head",
+     "pic": "🐑"
+    },
+    {
+     "is": "harðfiskur",
+     "en": "dried fish",
+     "pic": "🐟"
+    },
+    {
+     "is": "brennivín",
+     "en": "Icelandic schnapps",
+     "pic": "🥃"
+    },
+    {
+     "is": "sterkur",
+     "en": "strong",
+     "pic": "💪"
+    },
+    {
+     "is": "að smakka",
+     "en": "to taste",
+     "pic": "👅"
+    },
+    {
+     "is": "í staðinn",
+     "en": "instead",
+     "pic": "🔄"
+    }
+   ],
+   "dialogue": [
+    {
+     "spk": "A",
+     "is": "Velkomin á þorrablót! Viltu smakka hákarl?",
+     "en": "Welcome to the þorrablót! Want to taste the shark?"
+    },
+    {
+     "spk": "U",
+     "is": "Hmm… Er hann góður?",
+     "en": "Hmm… Is it good?"
+    },
+    {
+     "spk": "A",
+     "is": "Nei, en þú verður að smakka hann einu sinni.",
+     "en": "No, but you have to taste it once."
+    },
+    {
+     "spk": "U",
+     "is": "Allt í lagi… Úff! Hann er mjög sterkur!",
+     "en": "All right… Ugh! It's very strong!"
+    },
+    {
+     "spk": "A",
+     "is": "Ha ha! Drekktu smá brennivín með.",
+     "en": "Ha ha! Drink a little brennivín with it."
+    },
+    {
+     "spk": "U",
+     "is": "Og hvað er þetta?",
+     "en": "And what's this?"
+    },
+    {
+     "spk": "A",
+     "is": "Svið. Byrjaðu á kinninni.",
+     "en": "Sheep's head. Start with the cheek."
+    },
+    {
+     "spk": "U",
+     "is": "Ég held að ég fái mér harðfisk í staðinn.",
+     "en": "I think I'll have dried fish instead."
+    }
+   ],
+   "tips": [
+    {
+     "en": "Þorrablót is the midwinter feast (late January to February) with old preserved foods: hákarl, svið, súrmatur.",
+     "ex": [
+      "þorrablót",
+      "hákarl"
+     ]
+    },
+    {
+     "en": "“Þú verður að…” = you have to…",
+     "ex": [
+      "Þú verður að smakka hann."
+     ]
+    }
+   ],
+   "build": [
+    {
+     "is": "Viltu smakka hákarl?",
+     "en": "Do you want to taste the shark?"
+    },
+    {
+     "is": "Hann er mjög sterkur!",
+     "en": "It's very strong!"
+    },
+    {
+     "is": "Ég held að ég fái mér harðfisk.",
+     "en": "I think I'll have dried fish."
+    }
+   ]
   }
  ],
  "reactions": [
@@ -2332,6 +4446,492 @@
   {
    "is": "Ehh… afsakið?",
    "en": "Uhh… excuse me?"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "ferd",
+   "is_title": "Áður en þú ferð",
+   "en_title": "Before you go",
+   "place": "At home",
+   "scenes": [
+    "hallo",
+    "takk",
+    "skil",
+    "spurn",
+    "tolur",
+    "med"
+   ]
+  },
+  {
+   "id": "komin",
+   "is_title": "Komin til Íslands",
+   "en_title": "Arrival",
+   "place": "Keflavík",
+   "scenes": [
+    "komur",
+    "vegabref",
+    "tollur",
+    "ruta",
+    "hotel",
+    "um_mig"
+   ]
+  },
+  {
+   "id": "rvk",
+   "is_title": "Reykjavík",
+   "en_title": "Reykjavík days",
+   "place": "Reykjavík",
+   "scenes": [
+    "leid",
+    "kaffi",
+    "bakari",
+    "bud",
+    "sund",
+    "veitingastadur",
+    "spjall"
+   ]
+  },
+  {
+   "id": "hringur",
+   "is_title": "Hringvegurinn",
+   "en_title": "The Ring Road",
+   "place": "Vík",
+   "scenes": [
+    "bilaleiga",
+    "bensin",
+    "lokad",
+    "gistiheimili",
+    "ganga",
+    "apotek"
+   ]
+  },
+  {
+   "id": "saga",
+   "is_title": "Að segja frá",
+   "en_title": "Telling the story",
+   "place": "Reykjavík",
+   "scenes": [
+    "postkort",
+    "hvad_gerdir",
+    "plon"
+   ]
+  },
+  {
+   "id": "heima",
+   "is_title": "Að búa á Íslandi",
+   "en_title": "Living there",
+   "place": "Vesturbær",
+   "scenes": [
+    "ibud",
+    "matarbod",
+    "simtal",
+    "jol",
+    "thorrablot"
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "visit",
+   "en": "Visiting soon",
+   "note": "Survival first: the trip, then everything else.",
+   "chapters": [
+    "ferd",
+    "komin",
+    "rvk",
+    "hringur",
+    "saga",
+    "heima"
+   ]
+  },
+  {
+   "id": "move",
+   "en": "Moving there",
+   "note": "Arrival, then everyday life sooner.",
+   "chapters": [
+    "ferd",
+    "komin",
+    "rvk",
+    "saga",
+    "heima",
+    "hringur"
+   ]
+  },
+  {
+   "id": "roots",
+   "en": "Family roots",
+   "note": "About you, family and traditions sooner.",
+   "chapters": [
+    "ferd",
+    "komin",
+    "saga",
+    "heima",
+    "rvk",
+    "hringur"
+   ]
+  },
+  {
+   "id": "love",
+   "en": "I just love the language",
+   "note": "The whole story in order.",
+   "chapters": [
+    "ferd",
+    "komin",
+    "rvk",
+    "hringur",
+    "saga",
+    "heima"
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "id": "stress",
+   "is_title": "Áhersla",
+   "en_title": "Stress the first syllable",
+   "en": "Icelandic always stresses the first syllable of a word, even long names.",
+   "ex": [
+    "Reykjavík",
+    "Ísland",
+    "takk fyrir"
+   ],
+   "pairs": []
+  },
+  {
+   "id": "breath",
+   "is_title": "kk, tt, pp",
+   "en_title": "The breath before kk, tt, pp",
+   "en": "Before kk, tt and pp there's a little h-sound: takk sounds like “tahk”. Without it, it's a different word.",
+   "ex": [
+    "takk",
+    "hattur",
+    "uppi"
+   ],
+   "pairs": [
+    {
+     "a": "hattur",
+     "a_en": "hat",
+     "b": "hatur",
+     "b_en": "hate"
+    },
+    {
+     "a": "takk",
+     "a_en": "thanks",
+     "b": "tak",
+     "b_en": "grip"
+    }
+   ]
+  },
+  {
+   "id": "ll",
+   "is_title": "ll og nn",
+   "en_title": "ll like “tl”",
+   "en": "Double l is said “tl”: fjall sounds like “fyatl”. After an accented vowel or ei, nn is said “tn”: steinn.",
+   "ex": [
+    "fjall",
+    "Halla",
+    "steinn"
+   ],
+   "pairs": [
+    {
+     "a": "fella",
+     "a_en": "to fell",
+     "b": "fela",
+     "b_en": "to hide"
+    }
+   ]
+  },
+  {
+   "id": "th",
+   "is_title": "þ og ð",
+   "en_title": "þ and ð",
+   "en": "þ is the th in “thin”. ð is the th in “this”, and never starts a word.",
+   "ex": [
+    "þú",
+    "þak",
+    "góður",
+    "maður"
+   ],
+   "pairs": [
+    {
+     "a": "þak",
+     "a_en": "roof",
+     "b": "tak",
+     "b_en": "grip"
+    }
+   ]
+  },
+  {
+   "id": "hv",
+   "is_title": "hv",
+   "en_title": "hv sounds like “kv”",
+   "en": "Every hv- question word starts with a “kv” sound: hvar sounds like “kvar”.",
+   "ex": [
+    "hvar",
+    "hvað",
+    "hvenær"
+   ],
+   "pairs": []
+  },
+  {
+   "id": "whisper",
+   "is_title": "hl, hr, hn",
+   "en_title": "Whispered l, r and n",
+   "en": "After h, the l, r or n is breathy, almost whispered.",
+   "ex": [
+    "hlaupa",
+    "hratt",
+    "hnífur"
+   ],
+   "pairs": []
+  },
+  {
+   "id": "accents",
+   "is_title": "á, í, ú…",
+   "en_title": "Accents change the vowel",
+   "en": "An accent isn't stress, it's a different vowel: a is “a”, á is “ow”; i is “ih”, í is “ee”.",
+   "ex": [
+    "vín",
+    "lág",
+    "hús"
+   ],
+   "pairs": [
+    {
+     "a": "vin",
+     "a_en": "friend",
+     "b": "vín",
+     "b_en": "wine"
+    },
+    {
+     "a": "lag",
+     "a_en": "song",
+     "b": "lág",
+     "b_en": "low"
+    }
+   ]
+  },
+  {
+   "id": "diph",
+   "is_title": "au, ei, æ, ö",
+   "en_title": "au, ei, æ and ö",
+   "en": "au is like French “œil”, ei like “ay”, æ like “eye”, ö like the u in “fur”.",
+   "ex": [
+    "laug",
+    "nei",
+    "sæll",
+    "sjö"
+   ],
+   "pairs": []
+  },
+  {
+   "id": "r",
+   "is_title": "r",
+   "en_title": "The rolled r",
+   "en": "The r is rolled or tapped with the tip of the tongue, like Scottish or Spanish r.",
+   "ex": [
+    "rigning",
+    "Reykjavík",
+    "rúta"
+   ],
+   "pairs": []
+  }
+ ],
+ "yule": [
+  {
+   "day": 12,
+   "name": "Stekkjarstaur",
+   "en": "Sheep-Cote Clod",
+   "lines": [
+    {
+     "is": "Stekkjarstaur kemur fyrstur.",
+     "en": "Sheep-Cote Clod comes first."
+    },
+    {
+     "is": "Hann er með stífa fætur og elskar kindamjólk.",
+     "en": "He has stiff legs and loves sheep's milk."
+    }
+   ]
+  },
+  {
+   "day": 13,
+   "name": "Giljagaur",
+   "en": "Gully Gawk",
+   "lines": [
+    {
+     "is": "Giljagaur felur sig í fjósinu.",
+     "en": "Gully Gawk hides in the cowshed."
+    },
+    {
+     "is": "Hann stelur froðunni af mjólkinni.",
+     "en": "He steals the foam off the milk."
+    }
+   ]
+  },
+  {
+   "day": 14,
+   "name": "Stúfur",
+   "en": "Stubby",
+   "lines": [
+    {
+     "is": "Stúfur er mjög lítill.",
+     "en": "Stubby is very small."
+    },
+    {
+     "is": "Hann stelur pönnum og borðar skófirnar.",
+     "en": "He steals pans and eats the burnt bits."
+    }
+   ]
+  },
+  {
+   "day": 15,
+   "name": "Þvörusleikir",
+   "en": "Spoon-Licker",
+   "lines": [
+    {
+     "is": "Þvörusleikir er mjög mjór.",
+     "en": "Spoon-Licker is very thin."
+    },
+    {
+     "is": "Hann sleikir þvöruna þegar enginn sér.",
+     "en": "He licks the wooden spoon when nobody's looking."
+    }
+   ]
+  },
+  {
+   "day": 16,
+   "name": "Pottaskefill",
+   "en": "Pot-Scraper",
+   "lines": [
+    {
+     "is": "Pottaskefill elskar afganga.",
+     "en": "Pot-Scraper loves leftovers."
+    },
+    {
+     "is": "Hann skefur innan úr pottunum.",
+     "en": "He scrapes out the inside of the pots."
+    }
+   ]
+  },
+  {
+   "day": 17,
+   "name": "Askasleikir",
+   "en": "Bowl-Licker",
+   "lines": [
+    {
+     "is": "Askasleikir felur sig undir rúminu.",
+     "en": "Bowl-Licker hides under the bed."
+    },
+    {
+     "is": "Hann sleikir askana.",
+     "en": "He licks the bowls."
+    }
+   ]
+  },
+  {
+   "day": 18,
+   "name": "Hurðaskellir",
+   "en": "Door-Slammer",
+   "lines": [
+    {
+     "is": "Hurðaskellir er mjög hávær.",
+     "en": "Door-Slammer is very loud."
+    },
+    {
+     "is": "Hann skellir hurðum alla nóttina.",
+     "en": "He slams doors all night long."
+    }
+   ]
+  },
+  {
+   "day": 19,
+   "name": "Skyrgámur",
+   "en": "Skyr-Gobbler",
+   "lines": [
+    {
+     "is": "Skyrgámur elskar skyr.",
+     "en": "Skyr-Gobbler loves skyr."
+    },
+    {
+     "is": "Hann borðar allt skyrið í búrinu.",
+     "en": "He eats all the skyr in the pantry."
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "name": "Bjúgnakrækir",
+   "en": "Sausage-Swiper",
+   "lines": [
+    {
+     "is": "Bjúgnakrækir situr uppi í loftinu.",
+     "en": "Sausage-Swiper sits up in the rafters."
+    },
+    {
+     "is": "Hann stelur bjúgum.",
+     "en": "He steals sausages."
+    }
+   ]
+  },
+  {
+   "day": 21,
+   "name": "Gluggagægir",
+   "en": "Window-Peeper",
+   "lines": [
+    {
+     "is": "Gluggagægir kíkir inn um gluggana.",
+     "en": "Window-Peeper peeks in through the windows."
+    },
+    {
+     "is": "Hann vill stela leikföngum.",
+     "en": "He wants to steal toys."
+    }
+   ]
+  },
+  {
+   "day": 22,
+   "name": "Gáttaþefur",
+   "en": "Doorway-Sniffer",
+   "lines": [
+    {
+     "is": "Gáttaþefur er með risastórt nef.",
+     "en": "Doorway-Sniffer has a huge nose."
+    },
+    {
+     "is": "Hann finnur lyktina af laufabrauði.",
+     "en": "He smells the leaf bread."
+    }
+   ]
+  },
+  {
+   "day": 23,
+   "name": "Ketkrókur",
+   "en": "Meat-Hook",
+   "lines": [
+    {
+     "is": "Ketkrókur kemur á Þorláksmessu.",
+     "en": "Meat-Hook comes on 23 December."
+    },
+    {
+     "is": "Hann notar krók til að stela kjöti.",
+     "en": "He uses a hook to steal meat."
+    }
+   ]
+  },
+  {
+   "day": 24,
+   "name": "Kertasníkir",
+   "en": "Candle-Beggar",
+   "lines": [
+    {
+     "is": "Kertasníkir kemur síðastur, á aðfangadag.",
+     "en": "Candle-Beggar comes last, on Christmas Eve."
+    },
+    {
+     "is": "Hann elskar kerti.",
+     "en": "He loves candles."
+    }
+   ]
   }
  ]
 }

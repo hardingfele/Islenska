@@ -4,6 +4,7 @@ import 'pack.dart';
 import 'state.dart';
 import 'theme.dart';
 import 'screens/home.dart';
+import 'screens/onboarding.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,7 +29,7 @@ class LanguageApp extends StatelessWidget {
           title: state.pack.nativeName,
           debugShowCheckedModeBanner: false,
           theme: buildTheme(state.palette),
-          home: const HomeScreen(),
+          home: state.onboarded ? const HomeScreen() : const OnboardingScreen(),
         ),
       ),
     );

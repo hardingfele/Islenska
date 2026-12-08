@@ -26,8 +26,40 @@ class Tip {
   Tip(this.en, this.examples);
 }
 
+class Chapter {
+  final String id, title, enTitle, place;
+  final List<String> sceneIds;
+  Chapter(this.id, this.title, this.enTitle, this.place, this.sceneIds);
+}
+
+class LearnerPath {
+  final String id, en, note;
+  final List<String> chapters;
+  LearnerPath(this.id, this.en, this.note, this.chapters);
+}
+
+class SoundPair {
+  final String a, aEn, b, bEn;
+  SoundPair(this.a, this.aEn, this.b, this.bEn);
+}
+
+class SoundUnit {
+  final String id, title, enTitle, en;
+  final List<String> examples;
+  final List<SoundPair> pairs;
+  SoundUnit(this.id, this.title, this.enTitle, this.en, this.examples, this.pairs);
+}
+
+class YuleLad {
+  final int day;
+  final String name, en;
+  final List<Line> lines;
+  YuleLad(this.day, this.name, this.en, this.lines);
+}
+
 class Scene {
-  final String id, title, enTitle, setting, npcName;
+  final String id, title, enTitle, setting, npcName, chapter;
+  final String? focusTitle, focusEn;
   final bool intro;
   final List<Word> words;
   final List<Line> dialogue;
@@ -39,6 +71,9 @@ class Scene {
     required this.enTitle,
     required this.setting,
     required this.npcName,
+    required this.chapter,
+    this.focusTitle,
+    this.focusEn,
     required this.intro,
     required this.words,
     required this.dialogue,
@@ -90,6 +125,10 @@ class Pack {
   final String code, name, nativeName, credits;
   final List<Voice> voices;
   final List<Scene> scenes;
+  final List<Chapter> chapters;
+  final List<LearnerPath> paths;
+  final List<SoundUnit> sounds;
+  final List<YuleLad> yule;
   final Map<String, String> ids; // sentence text -> audio clip id
   final Map<String, List<Token>> tokens; // sentence text -> tagged words
   final Map<String, Lemma> lemmas;
@@ -100,12 +139,19 @@ class Pack {
     required this.credits,
     required this.voices,
     required this.scenes,
+    required this.chapters,
+    required this.paths,
+    required this.sounds,
+    required this.yule,
     required this.ids,
     required this.tokens,
     required this.lemmas,
   });
 
   String? clip(String text) => ids[text];
+  Scene scene(String id) => scenes.firstWhere((s) => s.id == id);
+  Chapter chapterOf(Scene s) => chapters.firstWhere((c) => c.id == s.chapter, orElse: () => chapters.first);
+  LearnerPath path(String id) => paths.firstWhere((p) => p.id == id, orElse: () => paths.last);
   String audioPath(String voice, String clipId) => 'packs/$code/audio/$voice/$clipId.mp3';
 
   static Future<List<String>> available() async {
@@ -135,6 +181,9 @@ class Pack {
           enTitle: s['en_title'] ?? '',
           setting: s['setting'] ?? '',
           npcName: (s['npc']?['en'] ?? s['npc']?['role'] ?? 'Them').toString(),
+          chapter: s['chapter'] ?? '',
+          focusTitle: s['focus']?['t'],
+          focusEn: s['focus']?['en'],
           intro: s['intro'] == true,
           words: [for (final w in (s['words'] ?? const [])) Word(w['is'] ?? '', w['en'] ?? '')],
           dialogue: lines(s['dialogue']),
@@ -162,6 +211,24 @@ class Pack {
       credits: manifest['credits'] ?? '',
       voices: [for (final v in manifest['voices']) Voice(v['id'], v['name'], v['g'])],
       scenes: scenes,
+      chapters: [
+        for (final c in (scenesJ['chapters'] ?? const []))
+          Chapter(c['id'], c['is_title'], c['en_title'], c['place'] ?? '', List<String>.from(c['scenes']))
+      ],
+      paths: [
+        for (final p in (scenesJ['paths'] ?? const []))
+          LearnerPath(p['id'], p['en'], p['note'] ?? '', List<String>.from(p['chapters']))
+      ],
+      sounds: [
+        for (final u in (scenesJ['sounds'] ?? const []))
+          SoundUnit(u['id'], u['is_title'], u['en_title'], u['en'], List<String>.from(u['ex'] ?? const []), [
+            for (final p in (u['pairs'] ?? const [])) SoundPair(p['a'], p['a_en'], p['b'], p['b_en'])
+          ])
+      ],
+      yule: [
+        for (final y in (scenesJ['yule'] ?? const []))
+          YuleLad(y['day'], y['name'], y['en'], [for (final l in y['lines']) Line('A', l['is'], l['en'])])
+      ],
       ids: Map<String, String>.from(idsJ),
       tokens: tokens,
       lemmas: lemmas,

@@ -484,6 +484,12 @@ class Engine:
     def candidates(self, word, val):
         cands = []
         for m in (val or []):
+            if not hasattr(m, "ordfl"):                  # person-name tokens ("Sam Smith")
+                g = getattr(m, "gender", None) or "kk"
+                case = getattr(m, "case", None) or "nf"
+                cands.append({"l": getattr(m, "name", word), "c": "person", "p": "person",
+                              "f": {"case": case, "gender": g, "num": "et"}})
+                continue
             ofl = m.ordfl
             v = variants_from_mark(m.beyging or "", ofl)
             p = "no" if ofl in GENDERS else ofl

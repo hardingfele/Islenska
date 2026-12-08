@@ -77,6 +77,27 @@ class SettingsScreen extends StatelessWidget {
           onChanged: (v) => app.setFlag('autoPlay', v),
         ),
         const SizedBox(height: 16),
+        Text('Why you\'re learning', style: head),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final lp in app.pack.paths)
+            ChoiceChip(label: Text(lp.en), selected: app.pathId == lp.id, onSelected: (_) => app.setPath(lp.id)),
+        ]),
+        const SizedBox(height: 16),
+        Text('Daily goal', style: head),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, children: [
+          for (final g in const [5, 10, 15])
+            ChoiceChip(label: Text('$g min'), selected: app.goalMinutes == g, onSelected: (_) => app.setGoal(g)),
+        ]),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text('Unlock all Yule Lads now', style: TextStyle(color: p.onBg)),
+          subtitle: Text('Normally one arrives each night from 12 December', style: TextStyle(color: p.onBg2)),
+          value: app.unlockAllYule,
+          onChanged: (v) => app.setFlag('unlockAllYule', v),
+        ),
+        const SizedBox(height: 16),
         Text('Case colours', style: head),
         const SizedBox(height: 8),
         Wrap(spacing: 14, runSpacing: 6, children: [

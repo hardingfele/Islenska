@@ -32,6 +32,40 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fill in missing audio
+        run: |
+          python tools/add_audio.py --check | tee /tmp/audio.txt
+          if grep -qE "^(normal|_slow): [1-9]" /tmp/audio.txt; then
+            pip install piper-tts
+            if ! ffmpeg -hide_banner -filters 2>/dev/null | grep -q " rubberband "; then
+              sudo apt-get update && sudo apt-get install -y ffmpeg
+              export FFMPEG=/usr/bin/ffmpeg
+            fi
+            mkdir -p voices
+            for v in salka ugla bui steinn; do
+              for f in onnx onnx.json; do
+                curl -fsSL -o "voices/is_IS-$v-medium.$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/is/is_IS/$v/medium/is_IS-$v-medium.$f"
+              done
+            done
+            python tools/add_audio.py --voices voices
+            python tools/add_audio.py --check
+          fi
+
+      - name: Run the word engine
+        run: |
+          pip install reynir islenska
+          python tools/morph.py --report
+
+      - name: Save new audio and word data to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add web/audio web/content
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audio and word data for new course text [skip ci]"
+            git pull --rebase origin v2 && git push origin HEAD:v2
+          fi
+
       - name: Build the Icelandic language pack
         run: python tools/build_pack.py
 
@@ -43,6 +77,11 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#android:label="islenska"#android:label="Íslenska"#' $M
           grep -q 'android.permission.INTERNET' $M || sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET" />\n    <application#' $M
+          grep -q 'android.permission.RECORD_AUDIO' $M || sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application#' $M
+          G=android/app/build.gradle.kts
+          [ -f $G ] || G=android/app/build.gradle
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' $G
+          grep -n "minSdk" $G
           grep -n "label\|INTERNET" $M
 
       - name: Analyze

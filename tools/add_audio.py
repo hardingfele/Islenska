@@ -35,7 +35,7 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-60dB,areverse,"
 
 def build_content():
     sc = scenes.build()
-    json.dump({"scenes": sc, "reactions": [{"is": a, "en": b} for a, b in scenes.REACTIONS]},
+    json.dump({"scenes": sc, "reactions": [{"is": a, "en": b} for a, b in scenes.REACTIONS], **scenes.extra_json()},
               open(os.path.join(WEB, "content", "scenes.json"), "w"), ensure_ascii=False, indent=1)
     ref = json.load(open(os.path.join(WEB, "content", "reference.json")))
     texts = list(dict.fromkeys(content.all_texts(ref) + scenes.texts(sc)))
