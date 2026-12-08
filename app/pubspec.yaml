@@ -1,0 +1,26 @@
+name: islenska
+description: Learn Icelandic through real-life scenes, with every word explained.
+publish_to: none
+version: 2.0.0+1000
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^6.1.0
+  shared_preferences: ^2.3.0
+  google_fonts: ^6.2.1
+
+flutter:
+  uses-material-design: true
+  # tools/build_pack.py fills these folders from web/content and web/audio
+  assets:
+    - assets/packs/
+    - assets/packs/is/
+    - assets/packs/is/audio/salka/
+    - assets/packs/is/audio/ugla/
+    - assets/packs/is/audio/hekla/
+    - assets/packs/is/audio/bui/
+    - assets/packs/is/audio/steinn/

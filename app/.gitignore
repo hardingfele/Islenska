@@ -1,0 +1,8 @@
+assets/packs/
+android/
+build/
+.dart_tool/
+.flutter-plugins*
+.metadata
+*.iml
+analysis_options.yaml
